@@ -17,7 +17,7 @@ Webman AOT Builder 在 **macOS Apple Silicon（arm64）** 或 **Windows x64** �
 
 ### macOS Apple Silicon
 
-打开「终端」，只执行所选包对应的一段。两种包解压后都运行同一个 `./install.sh`；脚本会识别包内是否有组件。轻量包安装后首次 `doctor` 会联网下载组件，完整包安装时直接离线准备。
+在 Mac 上打开「终端」，只执行所选包对应的一段。以下命令可从任意目录开始：它下载、校验并解压安装包，进入解压目录后运行其中的 `./install.sh`。两种包使用同一个安装脚本；轻量包在有效的 Webman 项目根首次运行 `doctor` 时才会联网准备组件，完整包安装时直接离线准备。
 
 **轻量包：**
 
@@ -59,7 +59,7 @@ webman-aot-builder version
 
 ### Windows x64
 
-打开 **PowerShell**，只执行所选包对应的一段。两种包解压后都运行同一个 `install.ps1`；脚本会识别包内是否有组件。轻量包安装后首次 `doctor` 会联网下载组件，完整包安装时直接离线准备。
+在 Windows 上打开 **Windows PowerShell**（不是 CMD），只执行所选包对应的一段。以下命令可从任意目录开始：它下载、校验并解压安装包，进入解压目录后运行其中的 `install.ps1`。两种包使用同一个安装脚本；轻量包在有效的 Webman 项目根首次运行 `doctor` 时才会联网准备组件，完整包安装时直接离线准备。若已经解压，先在资源管理器中打开直接包含 `install.ps1` 的文件夹，在地址栏输入 `powershell` 并回车，然后运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`。
 
 **轻量包：**
 
@@ -73,7 +73,8 @@ if ($actual -ne $expected) { throw "SHA-256 mismatch: $package" }
 Write-Output "SHA-256 OK: $package"
 $extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.0-small-install'
 Expand-Archive -LiteralPath $package -DestinationPath $extract -Force
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $extract 'install.ps1')
+Set-Location -LiteralPath $extract
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
 ```
 
@@ -89,7 +90,8 @@ if ($actual -ne $expected) { throw "SHA-256 mismatch: $package" }
 Write-Output "SHA-256 OK: $package"
 $extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.0-full-install'
 Expand-Archive -LiteralPath $package -DestinationPath $extract -Force
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $extract 'install.ps1')
+Set-Location -LiteralPath $extract
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
 ```
 
@@ -103,15 +105,32 @@ webman-aot-builder version
 
 ## 3. 在自己的 Webman 项目中构建
 
-进入项目目录；这里应能直接看到 `webman` 和 `composer.json`。不要在工具仓库或安装包解压目录运行。Mac 用 `cd /你的/Webman/项目`；Windows 用 `Set-Location 'C:\你的\Webman\项目'`。
+安装完成后，离开安装包解压目录，进入**自己的 Webman 项目根目录**。该目录应直接包含 `composer.json`、`composer.lock`、`start.php` 和 `app/` 文件夹，且 `composer.lock` 中锁定了 `workerman/webman-framework`。不要在 `webman-aot-builder` 工具源码仓库、`dist/source-build/` 或安装包解压目录运行 `doctor`、`build`、`verify`。
+
+**Windows：**在资源管理器中打开自己的 Webman 项目根目录，在地址栏输入 `powershell` 并回车。新打开的 PowerShell 应显示该项目目录；执行：
+
+```powershell
+Get-Location
+webman-aot-builder doctor
+```
+
+**macOS：**打开「终端」，输入 `cd `（末尾有空格），把自己的 Webman 项目文件夹从 Finder 拖进终端窗口，按回车；执行：
 
 ```sh
+pwd
 webman-aot-builder doctor
+```
+
+轻量包首次运行 `doctor` 时，**只有项目检查通过才会开始**联网下载、校验并准备锁定组件；终端会显示 `[repair]` 下载与准备进度。完整包在安装时已离线准备组件。等待 `doctor` 输出 `Result: healthy`，然后在**同一个项目根目录**依次运行：
+
+```text
 webman-aot-builder build
 webman-aot-builder verify
 ```
 
-轻量包首次 `doctor` 会联网下载并校验锁定组件。完整包安装时已准备组件。`doctor` 最后应显示 `Result: healthy`；只检查不下载可运行 `webman-aot-builder doctor --check`。普通 Webman 项目使用以上 `build`；SaiAdmin 6.1.5 项目改为 `webman-aot-builder build --profile=saiadmin`，详见 [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)。`build` 成功后项目目录会出现 `dist-aot/`。`verify` 验证分发包结构与静态属性；部署前还要按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 运行自己的业务测试。
+如果这是 SaiAdmin 6.1.5 项目，把上面的构建命令换成 `webman-aot-builder build --profile=saiadmin`，详见 [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)。`build` 成功后项目目录会出现 `dist-aot/`；`verify` 验证分发包结构与静态属性。把整个 `dist-aot/` 部署到 Linux amd64 目标机后，还要按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 检查启动、数据库和业务接口。
+
+如果输出 `[ERROR] project: project profile detection failed`，先检查 `Get-Location`（Windows）或 `pwd`（Mac），回到上述真正的项目根目录，再运行 `doctor`；在错误目录原地重跑或加 `--repair` 都不会开始下载。若项目检查通过但组件下载失败，保留错误原文；网络恢复后在同一项目根目录重跑 `doctor`，已校验的组件可复用，部分下载会尝试续传。网络持续受限时，安装对应平台的完整包。只检查、不自动准备组件可运行 `webman-aot-builder doctor --check`。
 
 ## 卸载与从 v0.1.3 切换
 
@@ -133,6 +152,6 @@ v0.1.3 用旧命令 `webman-aot` 和旧数据根；v0.2.0 用新命令 `webman-a
 
 - **找不到 `webman-aot-builder`：**关闭并重新打开终端；Mac 检查 `~/.local/bin/webman-aot-builder`，Windows 检查 `$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot-builder.cmd`。不要把旧命令 `webman-aot` 当成新版。
 - **下载或 SHA-256 校验失败：**检查网络与文件名，重新下载；不要跳过校验，也不要用源码 ZIP 代替安装包。
-- **`doctor` 不是 healthy：**轻量包要能访问其锁定组件地址；联网受限时用对应平台完整包。保留错误原文定位失败阶段。
-- **当前目录报找不到 `webman`：**先进入自己的 Webman 项目目录，再运行 `doctor` 和 `build`。
+- **`doctor` 不是 healthy：**先看具体 `[ERROR]` 项。`project` 错误先切换到自己的 Webman 项目根，不能在当前错误目录靠 `--repair` 解决；组件下载错误则检查网络，恢复后在项目根重跑 `doctor`，持续受限时用对应平台完整包。保留错误原文定位失败阶段。
+- **当前目录的项目检查失败：**确认直接包含 `composer.json`、`composer.lock`、`start.php`、`app/`，并且 `composer.lock` 锁定 `workerman/webman-framework`；不要把工具源码或安装包解压目录当作 Webman 项目。
 - **Linux 上不能运行：**开发电脑安装包不能直接放到 Linux；应复制项目的整个 `dist-aot/`，并按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 检查架构、静态链接和业务依赖。
