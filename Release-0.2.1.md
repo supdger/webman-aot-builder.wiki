@@ -21,6 +21,6 @@
 
 - [Windows Server 2022 CI 运行 36313146404](https://github.com/supdger/webman-aot-builder/actions/runs/36313146404) 在 0f03019 产品树上通过了轻量包、完整包的安装、`doctor/build/verify`，以及带空格的安装路径和项目目录同名编译器文件检查。
 - macOS 在同一产品树的实包安装和 Webman 构建路径已验证。v0.2.1 Release tag 指向合并提交 `252e1124a71e9c338d5be529e2cf78bc2d986008`；发布资产的摘要已与本地最终构包文件逐一核对。
-- 轻量包从 GitHub Release 实际在线下载组件的用户网络路径尚未验收；`doctor` 会显示下载和准备阶段，失败时应保留错误信息并重试。
+- macOS 公共轻量包已在无组件缓存环境完成在线准备：`doctor` 从 v0.2.1 Release 下载组件，摘要为 `d37c3b818d0dd93aea7442f58d3ddc618b669d3f585c7b23a99580d2e59f63ab`，解压 `7611/7611` 个文件并显示 `Result: healthy`；随后 `build` 完成 `109/109`，`verify` 检查 14 个文件。Windows 公共轻量包的实际在线下载路径仍未单独验收。
 
 `verify` 检查构建出的 `dist-aot/` 结构与静态属性。将整个目录部署到 Linux amd64 后，还须按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance)检查启动和业务路径。历史 v0.2.0 的说明和证据见[发布记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0)与[旧版安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0)。
