@@ -144,7 +144,7 @@ webman-aot verify
 
 Mac 在「终端」、Windows 在 PowerShell 中执行上述两行。`build` 成功后项目中会有 `dist-aot/`；`verify` 检查分发包结构与静态属性。若是 SaiAdmin 6.1.5 项目，把构建命令改成 `webman-aot build --profile=saiadmin`，详见 [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)。要把**整个** `dist-aot/` 部署到 Linux amd64 目标机，并按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 检查启动和业务接口；开发电脑上的 `verify` 不代替目标机验收。
 
-若看到 `[ERROR] project: project profile detection failed`，先用 `Get-Location`（Windows）或 `pwd`（Mac）核对当前位置，再进入真正的项目根目录。项目错误不会靠在错误目录运行 `--repair` 解决。组件下载失败时，在网络恢复后于项目根目录重跑 `doctor`；已校验组件可复用。网络持续不可用就使用对应平台完整包。若只想检查、不自动准备组件，运行 `webman-aot doctor --check`。
+若看到 `[ERROR] project:`，先用 `Get-Location`（Windows）或 `pwd`（Mac）核对当前位置，再进入真正的项目根目录。项目错误不会靠在错误目录运行 `--repair` 解决。组件下载失败时，在网络恢复后于项目根目录重跑 `doctor`；已校验组件可复用。网络持续不可用就使用对应平台完整包。若只想检查、不自动准备组件，运行 `webman-aot doctor --check`。
 
 ## 4. 卸载与旧版命令
 
