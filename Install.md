@@ -13,24 +13,43 @@ Webman AOT Builder 在 **macOS Apple Silicon（arm64）** 或 **Windows x64** �
 
 ## 2. 校验并安装
 
-安装脚本会校验包内文件。下载前后想核对发布包本身，可用同一 Release 的 [SHA256SUMS.txt](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/SHA256SUMS.txt)。以下命令将下载文件放在当前目录；已经通过浏览器下载的用户可跳过 `curl`，保留校验和解压步骤，并确认文件名相同。
+安装脚本会校验包内文件。下载前后想核对发布包本身，可用同一 Release 的 [SHA256SUMS.txt](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/SHA256SUMS.txt)。以下命令将下载文件放在当前目录；已经通过浏览器下载的用户，先进入下载目录，再跳过对应代码块中的下载那一行，保留其余步骤。
 
 ### macOS Apple Silicon
 
-打开「终端」，选一种包执行。以下以**轻量包**为例；完整包需把首行文件名改为 `webman-aot-builder-0.2.0-full-macos-arm64.tar.gz`，并把下方 `printf` 校验命令中的 SHA-256 改为 `c49a8d3e4fc482914d5a433fbda5e3f88262327e537baaf59ffa45ed9d450e10`。
+打开「终端」，只执行所选包对应的一段。两种包解压后都运行同一个 `./install.sh`；脚本会识别包内是否有组件。轻量包安装后首次 `doctor` 会联网下载组件，完整包安装时直接离线准备。
+
+**轻量包：**
 
 ```sh
-package=webman-aot-builder-0.2.0-macos-arm64.tar.gz
-curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/$package" -o "$package"
-printf '%s  %s\n' d3fc01fd706fc200f07fca489990a4c61ca3ec6c341d5b7714a001654e2917e9 "$package" | shasum -a 256 -c -
-mkdir -p webman-aot-builder-0.2.0-install
-
-tar -xzf "$package" -C webman-aot-builder-0.2.0-install
-cd webman-aot-builder-0.2.0-install
-./install.sh
+(
+  set -e
+  package=webman-aot-builder-0.2.0-macos-arm64.tar.gz
+  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/$package" -o "$package"
+  printf '%s  %s\n' d3fc01fd706fc200f07fca489990a4c61ca3ec6c341d5b7714a001654e2917e9 "$package" | shasum -a 256 -c -
+  mkdir -p webman-aot-builder-0.2.0-small-install
+  tar -xzf "$package" -C webman-aot-builder-0.2.0-small-install
+  cd webman-aot-builder-0.2.0-small-install
+  ./install.sh
+)
 ```
 
-校验必须输出 `<文件名>: OK`，安装必须输出 `Installation completed in ... seconds.`。如下载文件已有，直接从 `printf` 校验那行开始。安装默认在 `~/Library/Application Support/webman-aot-builder` 放程序，并把命令放在 `~/.local/bin`，写入 `~/.zprofile`。**关闭并重新打开终端**，然后运行：
+**完整包：**
+
+```sh
+(
+  set -e
+  package=webman-aot-builder-0.2.0-full-macos-arm64.tar.gz
+  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/$package" -o "$package"
+  printf '%s  %s\n' c49a8d3e4fc482914d5a433fbda5e3f88262327e537baaf59ffa45ed9d450e10 "$package" | shasum -a 256 -c -
+  mkdir -p webman-aot-builder-0.2.0-full-install
+  tar -xzf "$package" -C webman-aot-builder-0.2.0-full-install
+  cd webman-aot-builder-0.2.0-full-install
+  ./install.sh
+)
+```
+
+校验必须输出 `<文件名>: OK`，安装必须输出 `Installation completed in ... seconds.`。安装默认在 `~/Library/Application Support/webman-aot-builder` 放程序，并把命令放在 `~/.local/bin`，写入 `~/.zprofile`。**关闭并重新打开终端**，然后运行：
 
 ```sh
 webman-aot-builder version
@@ -40,21 +59,41 @@ webman-aot-builder version
 
 ### Windows x64
 
-打开 **PowerShell**，选一种包执行。以下以**轻量包**为例；完整包需把首行文件名改为 `webman-aot-builder-0.2.0-full-windows-x86_64.zip`，并把下方 `$expected` 的 SHA-256 改为 `0c5f73a7f562582ad73f77594526e508b93865b40fcc063b864389f784d821a5`。
+打开 **PowerShell**，只执行所选包对应的一段。两种包解压后都运行同一个 `install.ps1`；脚本会识别包内是否有组件。轻量包安装后首次 `doctor` 会联网下载组件，完整包安装时直接离线准备。
+
+**轻量包：**
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $package = 'webman-aot-builder-0.2.0-windows-x86_64.zip'
 Invoke-WebRequest -Uri "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/$package" -OutFile $package
 $expected = '375d75b64af0cfc2941000450ae87109276a02734484dcfa836de960e7612ffa'
 $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $package).Hash.ToLowerInvariant()
 if ($actual -ne $expected) { throw "SHA-256 mismatch: $package" }
 Write-Output "SHA-256 OK: $package"
-Expand-Archive -LiteralPath $package -DestinationPath .\webman-aot-builder-0.2.0-install -Force
-Set-Location .\webman-aot-builder-0.2.0-install
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+$extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.0-small-install'
+Expand-Archive -LiteralPath $package -DestinationPath $extract -Force
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $extract 'install.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
 ```
 
-安装必须输出 `Installation completed in ... seconds.`。已有下载文件可从 `$expected` 开始。安装默认在 `%LOCALAPPDATA%\webman-aot-builder` 放程序，命令入口为其 `bin\webman-aot-builder.cmd`，并写入用户 `PATH`。**关闭并重新打开 PowerShell**，然后运行：
+**完整包：**
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$package = 'webman-aot-builder-0.2.0-full-windows-x86_64.zip'
+Invoke-WebRequest -Uri "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.0/$package" -OutFile $package
+$expected = '0c5f73a7f562582ad73f77594526e508b93865b40fcc063b864389f784d821a5'
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $package).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw "SHA-256 mismatch: $package" }
+Write-Output "SHA-256 OK: $package"
+$extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.0-full-install'
+Expand-Archive -LiteralPath $package -DestinationPath $extract -Force
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $extract 'install.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
+```
+
+安装必须输出 `Installation completed in ... seconds.`。安装默认在 `%LOCALAPPDATA%\webman-aot-builder` 放程序，命令入口为其 `bin\webman-aot-builder.cmd`，并写入用户 `PATH`。**关闭并重新打开 PowerShell**，然后运行：
 
 ```powershell
 webman-aot-builder version
