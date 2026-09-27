@@ -1,6 +1,6 @@
 # 从源码制作 Webman AOT Builder 安装包
 
-本页给维护者或需要自行构包的人。只想编译自己的 Webman 项目，请使用 [v0.2.0 安装指南](Install) 下载已发布安装包；不必克隆源码。以下构包说明基于已发布的 [v0.2.0 源码](https://github.com/supdger/webman-aot-builder/tree/v0.2.0)，构包结果是本地新产物，需要自行验收，不能据此声称与 Release 资产逐字节相同。
+本页给维护者或需要自行构包的人。只想编译自己的 Webman 项目，请使用 [v0.2.0 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install) 下载已发布安装包；不必克隆源码。以下构包说明基于已发布的 [v0.2.0 源码](https://github.com/supdger/webman-aot-builder/tree/v0.2.0)，构包结果是本地新产物，需要自行验收，不能据此声称与 Release 资产逐字节相同。
 
 ## 源码能做什么
 
@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build-windows-installer.ps1 -Fl
 
 **只想在 Mac 上使用工具编译 Webman 项目：**不需要本页的源码构包步骤。
 从目标仓库 `supdger/webman-aot-builder` 的 Release 下载已发布的 v0.2.0 安装包；按
-[安装步骤](Install)解压、安装，再使用
+[安装步骤](https://github.com/supdger/webman-aot-builder/wiki/Install)解压、安装，再使用
 `webman-aot-builder`。已发布的 v0.1.3 历史包仍可从
 [旧版 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.1.3)取得，
 但它安装的是旧命令 `webman-aot`，不是本次构建的新版。
@@ -114,7 +114,7 @@ Mac CLI 与同次构建的许可文件**不能靠上述下载命令得到**。v0
 在 `/opt/webman-aot-builder/compiler-php` 和 `/usr/src/webman-aot-builder` 前缀下
 重新构建，并使用 `org.webman-aot-builder.cli-php` 标识；旧 v0.1.3 二进制与锁值
 不能只改名后复用。若还没有按新路径重建的 Mac CLI、更新后的摘要锁和同次构建的
-许可文件，到这里应停止：[Mac 运行时源码与重链接材料](MacOS-Runtime-Source)
+许可文件，到这里应停止：[Mac 运行时源码与重链接材料](https://github.com/supdger/webman-aot-builder/wiki/MacOS-Runtime-Source)
 包含 v0.2.0 的重链接材料，但它不是现成的安装包构建输入。
 
 
@@ -186,7 +186,7 @@ Mac/Windows 安装、SaiAdmin 编译和 Linux 产物验收，不按日历无故�
 
 ## 验证新安装包
 
-在相应系统上按[安装说明](Install)从**新生成的安装包**
+在相应系统上按[安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install)从**新生成的安装包**
 安装；安装脚本会自动校验包内文件，不需要另下载 `SHA256SUMS.txt`。
 确认 `webman-aot-builder version` 和 `webman-aot-builder doctor`；
 再在测试 Webman 项目中执行 `webman-aot-builder build`、

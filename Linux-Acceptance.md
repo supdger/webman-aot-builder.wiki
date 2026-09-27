@@ -1,7 +1,7 @@
 # Linux amd64 目标机验收
 
 将已验证的整个 `dist-aot/` 目录复制到 Linux amd64 目标机后，按下面步骤
-验收。已有的构建和运行结果见[验证记录](Verification)；它们不能代替
+验收。已有的构建和运行结果见[验证记录](https://github.com/supdger/webman-aot-builder/wiki/Verification)；它们不能代替
 你自己的服务器、数据库和业务接口验收。
 
 ## 准备边界

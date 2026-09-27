@@ -1,6 +1,6 @@
 # 已验证的范围
 
-以下表格主要是更名前形成的历史证据，固定提交与 Actions 运行不因仓库改名而变成 v0.2.0 的验收。v0.2.0 的验证摘要见 [发布说明](Release-0.2.0) 和 [Windows CI 运行](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981)。证据文件不进入默认分支的源码下载 ZIP，
+以下表格主要是更名前形成的历史证据，固定提交与 Actions 运行不因仓库改名而变成 v0.2.0 的验收。v0.2.0 的验证摘要见 [发布说明](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0) 和 [Windows CI 运行](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981)。证据文件不进入默认分支的源码下载 ZIP，
 也不进入安装包。
 
 | 检查 | 已有证据 | 边界 |

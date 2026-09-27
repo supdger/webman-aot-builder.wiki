@@ -72,7 +72,7 @@ webman-aot-builder build
 webman-aot-builder verify
 ```
 
-轻量包首次 `doctor` 会联网下载并校验锁定组件。完整包安装时已准备组件。`doctor` 最后应显示 `Result: healthy`；只检查不下载可运行 `webman-aot-builder doctor --check`。普通 Webman 项目使用以上 `build`；SaiAdmin 6.1.5 项目改为 `webman-aot-builder build --profile=saiadmin`，详见 [SaiAdmin 兼容说明](SaiAdmin-Compatibility)。`build` 成功后项目目录会出现 `dist-aot/`。`verify` 验证分发包结构与静态属性；部署前还要按 [Linux 目标机验收](Linux-Acceptance) 运行自己的业务测试。
+轻量包首次 `doctor` 会联网下载并校验锁定组件。完整包安装时已准备组件。`doctor` 最后应显示 `Result: healthy`；只检查不下载可运行 `webman-aot-builder doctor --check`。普通 Webman 项目使用以上 `build`；SaiAdmin 6.1.5 项目改为 `webman-aot-builder build --profile=saiadmin`，详见 [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)。`build` 成功后项目目录会出现 `dist-aot/`。`verify` 验证分发包结构与静态属性；部署前还要按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 运行自己的业务测试。
 
 ## 卸载与从 v0.1.3 切换
 
@@ -96,4 +96,4 @@ v0.1.3 用旧命令 `webman-aot` 和旧数据根；v0.2.0 用新命令 `webman-a
 - **下载或 SHA-256 校验失败：**检查网络与文件名，重新下载；不要跳过校验，也不要用源码 ZIP 代替安装包。
 - **`doctor` 不是 healthy：**轻量包要能访问其锁定组件地址；联网受限时用对应平台完整包。保留错误原文定位失败阶段。
 - **当前目录报找不到 `webman`：**先进入自己的 Webman 项目目录，再运行 `doctor` 和 `build`。
-- **Linux 上不能运行：**开发电脑安装包不能直接放到 Linux；应复制项目的整个 `dist-aot/`，并按 [Linux 目标机验收](Linux-Acceptance) 检查架构、静态链接和业务依赖。
+- **Linux 上不能运行：**开发电脑安装包不能直接放到 Linux；应复制项目的整个 `dist-aot/`，并按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 检查架构、静态链接和业务依赖。
