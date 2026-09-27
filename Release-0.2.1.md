@@ -1,6 +1,6 @@
 # Webman AOT Builder v0.2.1
 
-[v0.2.1 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.1) 提供 macOS Apple Silicon 和 Windows x64 的轻量包、完整包。新用户请从[下载安装与构建](https://github.com/supdger/webman-aot-builder/wiki/Install)开始，那里分别写明「终端」和 PowerShell 的下载、校验、安装、卸载命令，以及安装包目录和 Webman 项目目录的区别。
+[v0.2.1 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.1) 提供 macOS Apple Silicon 和 Windows x64 的轻量包、完整包。新用户请从[下载安装与构建](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)开始，那里分别写明「终端」和 PowerShell 的下载、校验、安装、卸载命令，以及安装包目录和 Webman 项目目录的区别。
 
 ## 这一版的变化
 
@@ -15,7 +15,7 @@
 | macOS Apple Silicon | [webman-aot-builder-0.2.1-macos-arm64.tar.gz](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/webman-aot-builder-0.2.1-macos-arm64.tar.gz) | [webman-aot-builder-0.2.1-full-macos-arm64.tar.gz](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/webman-aot-builder-0.2.1-full-macos-arm64.tar.gz) |
 | Windows x64 | [webman-aot-builder-0.2.1-windows-x86_64.zip](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/webman-aot-builder-0.2.1-windows-x86_64.zip) | [webman-aot-builder-0.2.1-full-windows-x86_64.zip](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/webman-aot-builder-0.2.1-full-windows-x86_64.zip) |
 
-校验文件：[SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/SHA256SUMS)。四个安装包的 SHA-256 在[安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install)的对应命令中逐一核对。`-components.zip` 供轻量包准备组件，`-php-relink-materials.tar.gz` 是 macOS 运行时源码与重链接材料；都不是安装包。
+校验文件：[SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.1/SHA256SUMS)。四个安装包的 SHA-256 在[安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)的对应命令中逐一核对。`-components.zip` 供轻量包准备组件，`-php-relink-materials.tar.gz` 是 macOS 运行时源码与重链接材料；都不是安装包。
 
 ## 验证范围
 
