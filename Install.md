@@ -108,14 +108,14 @@ webman-aot version
 )
 ```
 
-校验应显示 `<文件名>: OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `~/Library/Application Support/webman-aot-builder`，命令入口在 `~/.local/bin/webman-aot`。**关闭并重新打开「终端」**，检查实际执行的是哪个命令及其版本：
+校验应显示 `<文件名>: OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `~/Library/Application Support/webman-aot-builder`，命令入口在 `~/.local/bin/webman-aot`。**先在当前「终端」**检查实际执行的是哪个命令及其版本：
 
 ```sh
 command -v webman-aot
 webman-aot version
 ```
 
-版本应显示 `webman-aot 0.2.2`。若提示找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端让 `PATH` 生效。若 `command -v` 指向别处且版本不是 `0.2.2`，当前终端仍调用旧版；先检查 `PATH`，不要在旧版上继续构建。**下一步可在当前目录运行 `doctor` 检查开发机并准备组件；运行 `build` 前再进入自己的 Webman 项目根目录。** Intel Mac 不受支持。
+版本应显示 `webman-aot 0.2.2`；此时可直接在当前终端运行 `webman-aot doctor`。若当前终端找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端并检查 `PATH`。若 `command -v` 指向别处且版本不是 `0.2.2`，再重开终端并检查 `PATH`；确认版本前不要用旧版继续操作。运行 `build` 前再进入自己的 Webman 项目根目录。Intel Mac 不受支持。
 
 ## 3. 在任意目录检查开发机和准备组件
 
