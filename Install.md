@@ -38,7 +38,7 @@ $installScript = Join-Path $extract 'install.ps1'
 Write-Output "Installing from $extract ..."
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installScript
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
-Write-Output '下一步：重新打开 PowerShell，在任意目录运行 webman-aot doctor；构建前再进入自己的 Webman 项目根目录。'
+Write-Output '安装完成。先在当前 PowerShell 运行 webman-aot version；若显示 0.2.2，可直接运行 webman-aot doctor。仅找不到命令或仍是旧版时，才重开窗口并检查 PATH。'
 ```
 
 **完整包：**
@@ -58,17 +58,17 @@ $installScript = Join-Path $extract 'install.ps1'
 Write-Output "Installing from $extract ..."
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installScript
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
-Write-Output '下一步：重新打开 PowerShell，在任意目录运行 webman-aot doctor；构建前再进入自己的 Webman 项目根目录。'
+Write-Output '安装完成。先在当前 PowerShell 运行 webman-aot version；若显示 0.2.2，可直接运行 webman-aot doctor。仅找不到命令或仍是旧版时，才重开窗口并检查 PATH。'
 ```
 
-校验应显示 `SHA-256 OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `%LOCALAPPDATA%\webman-aot-builder`，命令入口是其中的 `bin\webman-aot.cmd`。**关闭并重新打开 PowerShell**，检查实际执行的是哪个命令及其版本：
+校验应显示 `SHA-256 OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `%LOCALAPPDATA%\webman-aot-builder`，命令入口是其中的 `bin\webman-aot.cmd`。**先在当前 PowerShell** 检查实际执行的是哪个命令及其版本：
 
 ```powershell
 Get-Command webman-aot | Select-Object Source
 webman-aot version
 ```
 
-版本应显示 `webman-aot 0.2.2`。若提示找不到命令，可先运行 `& "$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot.cmd" version` 确认安装，再重开 PowerShell 让用户 `PATH` 生效。若 `Get-Command` 指向别处且版本不是 `0.2.2`，当前终端仍调用旧版；先检查 `PATH`。**安装命令不会切换目录，当前 PowerShell 仍在下载目录；这里可以运行 `doctor`，`build` 须到自己的 Webman 项目根目录。** Windows 安装包在 Windows 上**构建 Linux amd64 程序**，不会生成 Windows exe。
+版本应显示 `webman-aot 0.2.2`。若当前窗口找不到命令，可先运行 `& "$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot.cmd" version` 确认安装，再重开 PowerShell 并检查用户 `PATH`。若 `Get-Command` 指向别处且版本不是 `0.2.2`，再重开 PowerShell 并检查 `PATH`；确认版本前不要用旧版继续操作。**当前窗口能运行 0.2.2 时，直接在这里运行 `webman-aot doctor` 即可；正在下载组件的 `doctor` 无需中断或重启。** 安装命令不会切换目录，当前 PowerShell 仍在下载目录；`build` 须到自己的 Webman 项目根目录。Windows 安装包在 Windows 上**构建 Linux amd64 程序**，不会生成 Windows exe。
 
 ### macOS Apple Silicon：打开「终端」
 
@@ -119,7 +119,7 @@ webman-aot version
 
 ## 3. 在任意目录检查开发机和准备组件
 
-安装完成并重新打开终端后，在**任何目录**运行 `webman-aot doctor`。例如，仍在下载目录或安装包解压目录也可以。`doctor` 只检查开发机和工具链，不检查 Webman 项目；不必先进入项目目录。**轻量包**第一次运行会联网下载、校验并准备编译组件，终端显示 `[repair]` 进度；**完整包**安装时已离线准备组件。等待输出 **`Result: healthy`**。若下载失败，网络恢复后重跑 `webman-aot doctor`，已校验组件可复用；持续无法联网可改用同平台完整包。
+安装完成并确认 `webman-aot version` 显示 `0.2.2` 后，在**当前窗口的任何目录**运行 `webman-aot doctor`；只有命令找不到或仍指向旧版时才需重开终端并检查 `PATH`。例如，仍在下载目录或安装包解压目录也可以。`doctor` 只检查开发机和工具链，不检查 Webman 项目；不必先进入项目目录。**轻量包**第一次运行会联网下载、校验并准备编译组件，终端显示 `[repair]` 进度；**完整包**安装时已离线准备组件。等待输出 **`Result: healthy`**。若下载失败，网络恢复后重跑 `webman-aot doctor`，已校验组件可复用；持续无法联网可改用同平台完整包。
 
 Windows PowerShell：
 
