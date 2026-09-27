@@ -15,7 +15,7 @@ Release 中的 `-components.zip` 是轻量包联网准备组件时使用的文�
 
 ## 2. 下载、校验并安装
 
-只执行与你的电脑和所选包对应的**一段**命令。命令会在当前目录下载安装包、核对 SHA-256、解压，然后进入**安装包解压目录**执行安装脚本。这个目录是安装工具用的，**不是你的 Webman 项目目录**。如果已用浏览器下载，先在终端进入下载文件所在目录，跳过对应代码块里的下载命令，其余步骤照做。SHA-256 不通过就停止，不要继续安装。
+只执行与你的电脑和所选包对应的**一段**命令。命令会在当前目录下载安装包、核对 SHA-256、解压并运行安装脚本。安装完成后，终端仍在开始时的**下载目录**；不要把下载或解压目录直接当作 Webman 项目根目录，先核对项目结构。如果已用浏览器下载，先在终端进入下载文件所在目录，跳过对应代码块里的下载命令，其余步骤照做。SHA-256 不通过就停止，不要继续安装。
 
 ### macOS Apple Silicon：打开「终端」
 
@@ -62,7 +62,7 @@ command -v webman-aot
 webman-aot version
 ```
 
-版本应显示 `webman-aot 0.2.1`。若提示找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端让 `PATH` 生效。若 `command -v` 指向别处且版本不是 `0.2.1`，当前终端仍调用旧版；先检查 `PATH`，不要在旧版上继续构建。Intel Mac 不受支持。
+版本应显示 `webman-aot 0.2.1`。若提示找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端让 `PATH` 生效。若 `command -v` 指向别处且版本不是 `0.2.1`，当前终端仍调用旧版；先检查 `PATH`，不要在旧版上继续构建。**下一步先核对自己的 Webman 项目根目录，不要在仅有安装包或解压内容的目录运行 `doctor`。** Intel Mac 不受支持。
 
 ### Windows x64：打开「Windows PowerShell」
 
@@ -81,10 +81,11 @@ Write-Output "SHA-256 OK: $package"
 $extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.1-small-install'
 Write-Output "Extracting $package to $extract ..."
 Expand-Archive -LiteralPath $package -DestinationPath $extract -Force -Verbose
-Set-Location -LiteralPath $extract
+$installScript = Join-Path $extract 'install.ps1'
 Write-Output "Installing from $extract ..."
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installScript
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
+Write-Output '下一步：打开自己的 Webman 项目根目录（直接包含 composer.json、composer.lock、start.php 和 app 文件夹），在资源管理器地址栏输入 powershell 并回车，然后运行 webman-aot doctor。'
 ```
 
 **完整包：**
@@ -100,10 +101,11 @@ Write-Output "SHA-256 OK: $package"
 $extract = Join-Path $env:TEMP 'webman-aot-builder-0.2.1-full-install'
 Write-Output "Extracting $package to $extract ..."
 Expand-Archive -LiteralPath $package -DestinationPath $extract -Force -Verbose
-Set-Location -LiteralPath $extract
+$installScript = Join-Path $extract 'install.ps1'
 Write-Output "Installing from $extract ..."
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installScript
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed.' }
+Write-Output '下一步：打开自己的 Webman 项目根目录（直接包含 composer.json、composer.lock、start.php 和 app 文件夹），在资源管理器地址栏输入 powershell 并回车，然后运行 webman-aot doctor。'
 ```
 
 校验应显示 `SHA-256 OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `%LOCALAPPDATA%\webman-aot-builder`，命令入口是其中的 `bin\webman-aot.cmd`。**关闭并重新打开 PowerShell**，检查实际执行的是哪个命令及其版本：
@@ -113,11 +115,11 @@ Get-Command webman-aot | Select-Object Source
 webman-aot version
 ```
 
-版本应显示 `webman-aot 0.2.1`。若提示找不到命令，可先运行 `& "$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot.cmd" version` 确认安装，再重开 PowerShell 让用户 `PATH` 生效。若 `Get-Command` 指向别处且版本不是 `0.2.1`，当前终端仍调用旧版；先检查 `PATH`。Windows 安装包在 Windows 上**构建 Linux amd64 程序**，不会生成 Windows exe。
+版本应显示 `webman-aot 0.2.1`。若提示找不到命令，可先运行 `& "$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot.cmd" version` 确认安装，再重开 PowerShell 让用户 `PATH` 生效。若 `Get-Command` 指向别处且版本不是 `0.2.1`，当前终端仍调用旧版；先检查 `PATH`。**安装命令不会切换目录，当前 PowerShell 仍在下载目录；下一步先打开自己的 Webman 项目根目录。** Windows 安装包在 Windows 上**构建 Linux amd64 程序**，不会生成 Windows exe。
 
 ## 3. 到自己的 Webman 项目目录构建
 
-**离开安装包解压目录。** 找到你要构建的 Webman 项目根目录；该目录应**直接**包含 `composer.json`、`composer.lock`、`start.php`、`app/`，并在 `composer.lock` 中锁定 `workerman/webman-framework`。不要在工具源码仓库、`dist/source-build/` 或安装包解压目录运行 `doctor`、`build`、`verify`。
+**先核对自己的 Webman 项目根目录，再运行 `doctor`。** 不要因为刚下载或安装完就假定当前目录是项目根目录。项目根目录应**直接**包含 `composer.json`、`composer.lock`、`start.php`、`app/`，并在 `composer.lock` 中锁定 `workerman/webman-framework`。工具源码仓库、`dist/source-build/` 和安装包解压目录都不是项目根目录；在这些地方运行 `doctor` 会报 `project` 错误，轻量包也不会开始下载组件。
 
 **Windows PowerShell：**在资源管理器打开自己的 Webman 项目根目录，在地址栏输入 `powershell` 并按回车。新窗口打开后执行：
 
