@@ -1,6 +1,6 @@
 # v0.2.0 发布说明
 
-Webman AOT Builder v0.2.0 已在 [GitHub Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.0) 发布。新用户从 [下载安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install) 开始；该页有四个平台安装包直链、SHA-256、可复制的安装与构建命令。
+Webman AOT Builder v0.2.0 已在 [GitHub Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.0) 发布。安装 v0.2.0 的用户从 [下载安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0) 开始；该页有四个平台安装包直链、SHA-256、可复制的安装与构建命令。
 
 ## 主要变化
 
