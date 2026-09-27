@@ -12,4 +12,4 @@ Webman AOT Builder 在 macOS Apple Silicon 或 Windows x64 开发电脑上，将
 - [历史验证记录](Verification)
 - [macOS 运行时源码与重链接材料](MacOS-Runtime-Source)
 
-v0.1.3 是旧名称 `webman-aot`；它不会通过 `self-update` 转为 v0.2.0。新版独立安装，数据目录互不覆盖。具体步骤见[从旧版切换](Install#从-v013-切换)。
+v0.1.3 是旧名称 `webman-aot`；它不会通过 `self-update` 转为 v0.2.0。新版独立安装，数据目录互不覆盖。具体步骤见[从旧版切换](Install)。

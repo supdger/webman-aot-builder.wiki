@@ -17,7 +17,7 @@ Webman AOT Builder 在 **macOS Apple Silicon（arm64）** 或 **Windows x64** �
 
 ### macOS Apple Silicon
 
-打开「终端」，选一种包执行。以下以**轻量包**为例；完整包把首行文件名改为 `webman-aot-builder-0.2.0-full-macos-arm64.tar.gz`，下一行的 SHA-256 改为 `c49a8d3e4fc482914d5a433fbda5e3f88262327e537baaf59ffa45ed9d450e10`。
+打开「终端」，选一种包执行。以下以**轻量包**为例；完整包需把首行文件名改为 `webman-aot-builder-0.2.0-full-macos-arm64.tar.gz`，并把下方 `printf` 校验命令中的 SHA-256 改为 `c49a8d3e4fc482914d5a433fbda5e3f88262327e537baaf59ffa45ed9d450e10`。
 
 ```sh
 package=webman-aot-builder-0.2.0-macos-arm64.tar.gz
@@ -40,7 +40,7 @@ webman-aot-builder version
 
 ### Windows x64
 
-打开 **PowerShell**，选一种包执行。以下以**轻量包**为例；完整包把首行文件名改为 `webman-aot-builder-0.2.0-full-windows-x86_64.zip`，下一行的 SHA-256 改为 `0c5f73a7f562582ad73f77594526e508b93865b40fcc063b864389f784d821a5`。
+打开 **PowerShell**，选一种包执行。以下以**轻量包**为例；完整包需把首行文件名改为 `webman-aot-builder-0.2.0-full-windows-x86_64.zip`，并把下方 `$expected` 的 SHA-256 改为 `0c5f73a7f562582ad73f77594526e508b93865b40fcc063b864389f784d821a5`。
 
 ```powershell
 $package = 'webman-aot-builder-0.2.0-windows-x86_64.zip'
