@@ -1,72 +1,25 @@
 # v0.2.2 下载安装与构建
 
-Webman AOT Builder 安装在 **macOS Apple Silicon（arm64）** 或 **Windows x64** 开发电脑上，把你的 Webman 项目构建为供 **Linux amd64** 使用的 `dist-aot/`。不需要克隆工具仓库；GitHub 自动生成的 `Source code (zip)` 不是安装包。v0.2.1 用户请看[该版安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)；v0.2.0 用户请看[更早版本说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0)。
+Webman AOT Builder 安装在 **Windows x64** 或 **macOS Apple Silicon（arm64）** 开发电脑上，把你的 Webman 项目构建为供 **Linux amd64** 使用的 `dist-aot/`。**看到 `PS ...>` 提示符，就是 Windows PowerShell：只复制下方 Windows PowerShell 代码块。macOS 的 `.tar.gz`、`set -e`、`./install.sh` 不能在 PowerShell 中运行。** 如果当前在旧版 v0.2.0 安装包解压目录，不必在此安装新版；可在普通下载目录打开 PowerShell。无需克隆工具仓库；GitHub 自动生成的 `Source code (zip)` 不是安装包。v0.2.1 用户请看[该版安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)；v0.2.0 用户请看[更早版本说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0)。
 
 ## 1. 选择一个安装包
 
-| 你的开发电脑 | 轻量包 | 完整包 |
+| 你的开发电脑和终端 | 轻量包 | 完整包 |
 | --- | --- | --- |
-| macOS Apple Silicon | [下载 macOS 轻量包](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-macos-arm64.tar.gz) | [下载 macOS 完整包](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-full-macos-arm64.tar.gz) |
-| Windows x64 | [下载 Windows 轻量包](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-windows-x86_64.zip) | [下载 Windows 完整包](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-full-windows-x86_64.zip) |
+| **Windows x64 · Windows PowerShell** | [下载 Windows 轻量包 ZIP](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-windows-x86_64.zip)<br>7,863,917 字节（7.50 MiB） | [下载 Windows 完整包 ZIP](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-full-windows-x86_64.zip)<br>342,614,984 字节（326.74 MiB） |
+| **macOS Apple Silicon ·「终端」/ sh** | [下载 macOS 轻量包 tar.gz](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-macos-arm64.tar.gz)<br>8,524,534 字节（8.13 MiB） | [下载 macOS 完整包 tar.gz](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/webman-aot-builder-0.2.2-full-macos-arm64.tar.gz)<br>265,181,165 字节（252.90 MiB） |
 
-**能联网、想少下载：选轻量包。** 安装后，在任意目录首次运行 `webman-aot doctor`，它会联网下载、校验并准备编译组件。**需要离线准备组件：选完整包。** 完整包在安装时准备组件，安装位置至少留出 **4 GiB** 可用空间。两种包的安装命令相同，后续 `doctor`、`build`、`verify` 命令也相同；差别是组件的来源和准备时间。
+**想先下载小安装包、可联网准备组件：选轻量包。** 安装后，在任意目录首次运行 `webman-aot doctor`，它会联网下载、校验并准备编译组件：Windows 还需下载 338,708,162 字节（323.02 MiB），macOS 还需下载 260,939,871 字节（248.85 MiB）。轻量包加上组件的总下载量比对应完整包略大。**需要离线准备组件：选完整包。** 完整包在安装时准备组件，安装位置至少留出 **4 GiB** 可用空间。两种包后续的 `doctor`、`build`、`verify` 命令相同；差别是组件的来源和准备时间。以上大小是 [v0.2.2 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.2) 中资产的实际字节数，MiB 按 1,048,576 字节换算。
 
-Release 中的 `-components.zip` 是轻量包联网准备组件时使用的文件，`-php-relink-materials.tar.gz` 是 macOS 运行时源码与重链接材料；它们都不是安装包。下载文件的官方摘要清单是 [SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/SHA256SUMS)。
+Release 中的 `-components.zip` 由轻量包的 `doctor` 自动下载，**不是供用户手动安装的包**；`-php-relink-materials.tar.gz` 是 macOS 运行时源码与重链接材料，也不是安装包。下载文件的官方摘要清单是 [SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/SHA256SUMS)。
 
 ## 2. 下载、校验并安装
 
 只执行与你的电脑和所选包对应的**一段**命令。命令会在当前目录下载安装包、核对 SHA-256、解压并运行安装脚本。安装完成后，终端仍在开始时的**下载目录**；不要把下载或解压目录直接当作 Webman 项目根目录，先核对项目结构。如果已用浏览器下载，先在终端进入下载文件所在目录，跳过对应代码块里的下载命令，其余步骤照做。SHA-256 不通过就停止，不要继续安装。
 
-### macOS Apple Silicon：打开「终端」
-
-在 Finder 打开想存放下载文件的文件夹，打开「终端」，输入 `cd `（末尾有空格），把该文件夹拖进终端窗口并按回车。然后选一段执行。
-
-**轻量包：**
-
-```sh
-(
-  set -e
-  package=webman-aot-builder-0.2.2-macos-arm64.tar.gz
-  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/$package" -o "$package"
-  printf '%s  %s\n' 46eb8c15192d2006ce14a3f099a8bf62eeeb1b2760b3826c4a1cb18a75aa004e "$package" | shasum -a 256 -c -
-  echo "Extracting $package ..."
-  mkdir -p webman-aot-builder-0.2.2-small-install
-  tar -xzvf "$package" -C webman-aot-builder-0.2.2-small-install
-  cd webman-aot-builder-0.2.2-small-install
-  echo "Installing from $PWD ..."
-  ./install.sh
-)
-```
-
-**完整包：**
-
-```sh
-(
-  set -e
-  package=webman-aot-builder-0.2.2-full-macos-arm64.tar.gz
-  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/$package" -o "$package"
-  printf '%s  %s\n' d10848323f5ed124e0d6ff9bc82ac54b0b2733d42fa93d8e4f588f480cfa21f0 "$package" | shasum -a 256 -c -
-  echo "Extracting $package ..."
-  mkdir -p webman-aot-builder-0.2.2-full-install
-  tar -xzvf "$package" -C webman-aot-builder-0.2.2-full-install
-  cd webman-aot-builder-0.2.2-full-install
-  echo "Installing from $PWD ..."
-  ./install.sh
-)
-```
-
-校验应显示 `<文件名>: OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `~/Library/Application Support/webman-aot-builder`，命令入口在 `~/.local/bin/webman-aot`。**关闭并重新打开「终端」**，检查实际执行的是哪个命令及其版本：
-
-```sh
-command -v webman-aot
-webman-aot version
-```
-
-版本应显示 `webman-aot 0.2.2`。若提示找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端让 `PATH` 生效。若 `command -v` 指向别处且版本不是 `0.2.2`，当前终端仍调用旧版；先检查 `PATH`，不要在旧版上继续构建。**下一步可在当前目录运行 `doctor` 检查开发机并准备组件；运行 `build` 前再进入自己的 Webman 项目根目录。** Intel Mac 不受支持。
-
 ### Windows x64：打开「Windows PowerShell」
 
-在资源管理器打开想存放下载文件的文件夹，在地址栏输入 `powershell` 并按回车。下面是 **PowerShell** 命令，不要在 CMD 中运行。选一段执行。
+在资源管理器打开普通下载文件夹，在地址栏输入 `powershell` 并按回车。下面是 **Windows PowerShell** 命令，不要在 CMD 或 macOS 终端中运行。只复制与你选的包对应的**一个**代码块；代码块内的下载地址是纯 URL，不含 Markdown 链接文字。
 
 **轻量包：**
 
@@ -116,6 +69,53 @@ webman-aot version
 ```
 
 版本应显示 `webman-aot 0.2.2`。若提示找不到命令，可先运行 `& "$env:LOCALAPPDATA\webman-aot-builder\bin\webman-aot.cmd" version` 确认安装，再重开 PowerShell 让用户 `PATH` 生效。若 `Get-Command` 指向别处且版本不是 `0.2.2`，当前终端仍调用旧版；先检查 `PATH`。**安装命令不会切换目录，当前 PowerShell 仍在下载目录；这里可以运行 `doctor`，`build` 须到自己的 Webman 项目根目录。** Windows 安装包在 Windows 上**构建 Linux amd64 程序**，不会生成 Windows exe。
+
+### macOS Apple Silicon：打开「终端」
+
+在 Finder 打开想存放下载文件的文件夹，打开「终端」，输入 `cd `（末尾有空格），把该文件夹拖进终端窗口并按回车。然后选一段执行。
+
+**轻量包：**
+
+```sh
+(
+  set -e
+  package=webman-aot-builder-0.2.2-macos-arm64.tar.gz
+  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/$package" -o "$package"
+  printf '%s  %s\n' 46eb8c15192d2006ce14a3f099a8bf62eeeb1b2760b3826c4a1cb18a75aa004e "$package" | shasum -a 256 -c -
+  echo "Extracting $package ..."
+  mkdir -p webman-aot-builder-0.2.2-small-install
+  tar -xzvf "$package" -C webman-aot-builder-0.2.2-small-install
+  cd webman-aot-builder-0.2.2-small-install
+  echo "Installing from $PWD ..."
+  ./install.sh
+)
+```
+
+**完整包：**
+
+```sh
+(
+  set -e
+  package=webman-aot-builder-0.2.2-full-macos-arm64.tar.gz
+  curl -fL --progress-bar "https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/$package" -o "$package"
+  printf '%s  %s\n' d10848323f5ed124e0d6ff9bc82ac54b0b2733d42fa93d8e4f588f480cfa21f0 "$package" | shasum -a 256 -c -
+  echo "Extracting $package ..."
+  mkdir -p webman-aot-builder-0.2.2-full-install
+  tar -xzvf "$package" -C webman-aot-builder-0.2.2-full-install
+  cd webman-aot-builder-0.2.2-full-install
+  echo "Installing from $PWD ..."
+  ./install.sh
+)
+```
+
+校验应显示 `<文件名>: OK`；安装应显示 `Installation completed in ... seconds.`。默认安装到 `~/Library/Application Support/webman-aot-builder`，命令入口在 `~/.local/bin/webman-aot`。**关闭并重新打开「终端」**，检查实际执行的是哪个命令及其版本：
+
+```sh
+command -v webman-aot
+webman-aot version
+```
+
+版本应显示 `webman-aot 0.2.2`。若提示找不到命令，可先运行 `~/.local/bin/webman-aot version` 确认安装，再重开终端让 `PATH` 生效。若 `command -v` 指向别处且版本不是 `0.2.2`，当前终端仍调用旧版；先检查 `PATH`，不要在旧版上继续构建。**下一步可在当前目录运行 `doctor` 检查开发机并准备组件；运行 `build` 前再进入自己的 Webman 项目根目录。** Intel Mac 不受支持。
 
 ## 3. 在任意目录检查开发机和准备组件
 
