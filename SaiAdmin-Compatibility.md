@@ -14,9 +14,9 @@ v0.2.0 已发布；裸机发行版矩阵仍未完成。依赖版本或源码结�
 SaiAdmin 后端目录运行：
 
 ```sh
-webman-aot-builder doctor
-webman-aot-builder build --profile=saiadmin
-webman-aot-builder verify --path=dist-aot
+webman-aot doctor
+webman-aot build --profile=saiadmin
+webman-aot verify --path=dist-aot
 ```
 
 `doctor` 在其余环境检查通过后，会自动下载、校验并准备缺少的私有工具链；

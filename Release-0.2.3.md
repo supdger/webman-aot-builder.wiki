@@ -17,9 +17,11 @@
 - macOS 正式两包分别在隔离安装目录完成安装、`version` 和任意目录的普通 `doctor`，均显示健康。轻量包预置了同 SHA-256 的组件归档；完整包离线安装。此记录不包含公开下载后的空缓存在线组件准备。
 - Windows 正式资产 CI 的 8 项检查全部通过：两包分别校验 138/139 个 payload 文件，在含空格的路径安装，检查 `version` 并从非项目目录运行普通 `doctor`。轻量包预置组件，完整包离线安装。
 - 独立验收核对了全部 7 个资产的实际 SHA-256 与大小、四个安装包的 revision/main 信息，以及 125 个应用文件与正式 main 的逐字节一致性。
+- macOS 公开的四个归档与 SHA256SUMS 已下载，大小和摘要均与正式清单一致。公开轻量包在新的隔离安装目录和零文件组件缓存中完成安装。在非项目目录 `/private/tmp` 用短命令确认 `version` 为 0.2.3 后，普通 `webman-aot doctor`（不加 `--repair`）自动下载公开 v0.2.3 macOS 组件，校验 7,611/7,611 个文件并显示 `Result: healthy`。安装后的 125 个应用文件仍与正式 main 逐字节一致。
+- [Windows 公开轻量包在线验收 CI](https://github.com/supdger/webman-aot-builder/actions/runs/36369197969) 在 2 分 24 秒内通过：公开的两个 Windows 安装包、组件与 SHA256SUMS 均匹配正式大小和摘要；轻量包新安装时组件缓存为空且未预置组件，普通 `webman-aot doctor`（不加 `--repair`）实际下载公开 v0.2.3 Windows 组件。版本为 0.2.3，`doctor` 显示健康。
 
 ## 验收边界
 
-上述记录覆盖隔离环境中的原生安装与候选 CRLF 构建，不等同于用户本机或目标 Linux 的运行验收。从公开下载入口运行空缓存普通 `doctor` 的在线组件准备仍待验证。
+上述记录覆盖隔离环境中的原生安装与候选 CRLF 构建，不等同于用户本机或目标 Linux 的运行验收。macOS 与 Windows 的公开轻量包已验证空缓存普通 `doctor` 在线组件准备；完整包的隔离离线安装结果见上文。
 
 `verify` 检查构建分发包的结构与静态属性；Linux amd64 目标机的启动、数据库和业务接口仍须按 [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance) 单独检查。

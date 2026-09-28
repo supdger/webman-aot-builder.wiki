@@ -15,6 +15,6 @@
 | v0.1.2 源码对照命令 | [Windows 验收运行记录](https://github.com/supdger/webman-aot-builder/actions/runs/36220391835) | GitHub 源码 ZIP 解压后和 Windows Git 检出分别执行固定的 `-CompareRelease` 命令，均自动下载并校验发布包、得到 134 文件 `[MATCH]`；生成包完成安装、版本检查和卸载。此项不重复声称业务或目标 Linux 运行验收 |
 
 表格中的 `webman-aot` 命令是历史 v0.1.0–v0.1.2 验收记录里的旧命令。
-当前版本命令为 `webman-aot-builder verify`；它证明包结构和覆盖清单，不等于
+当前版本命令为 `webman-aot verify`；它证明包结构和覆盖清单，不等于
 目标机业务验收。新增插件、
 更换依赖版本或修改业务代码后，应重新编译并执行项目自己的接口回归。
