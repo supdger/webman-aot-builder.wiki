@@ -8,6 +8,7 @@ Webman AOT Builder 在 macOS Apple Silicon 或 Windows x64 开发电脑上，将
 
 - [v0.2.3 下载安装与构建](https://github.com/supdger/webman-aot-builder/wiki/Install)
 - [v0.2.3 发布说明](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.3)
+- [更新日志](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)：v0.1.0 至最新正式版的功能、修复与升级影响
 - [从 v0.2.3 源码制作工具安装包](https://github.com/supdger/webman-aot-builder/wiki/Build-from-source)
 - [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)
 - [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance)
