@@ -10,11 +10,16 @@ Webman AOT Builder 在 macOS Apple Silicon 或 Windows x64 开发电脑上，将
 - [v0.2.3 发布说明](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.3)
 - [SaiAdmin 兼容说明](https://github.com/supdger/webman-aot-builder/wiki/SaiAdmin-Compatibility)
 - [Linux 目标机验收](https://github.com/supdger/webman-aot-builder/wiki/Linux-Acceptance)
-- [从源码制作安装包](https://github.com/supdger/webman-aot-builder/wiki/Build-from-source)
 - [历史验证记录](https://github.com/supdger/webman-aot-builder/wiki/Verification)
 - [macOS 运行时源码与重链接材料](https://github.com/supdger/webman-aot-builder/wiki/MacOS-Runtime-Source)
-- [v0.2.2 安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.2)与[发布记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.2)
-- [v0.2.1 安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)与[发布记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.1)
-- [v0.2.0 安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0)与[发布记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0)
 
 v0.1.3 和 v0.2.3 都使用 `webman-aot` 命令，但新版程序安装在独立的 `webman-aot-builder` 用户数据目录。旧版 `self-update` 不会安装新版；按当前[安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install)安装后，先核对命令位置和版本。
+
+## 历史记录
+
+以下页面仅供历史查阅，不作为新用户安装入口。新安装与旧版升级均请按 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install) 操作。
+
+- [v0.2.2 历史记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.2)
+- [v0.2.1 历史记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.1)
+- [v0.2.0 历史记录](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0)
+- [v0.2.0 历史构包记录](https://github.com/supdger/webman-aot-builder/wiki/Build-from-source)

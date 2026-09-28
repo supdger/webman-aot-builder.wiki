@@ -1,6 +1,6 @@
 # v0.2.3 下载安装与构建
 
-Webman AOT Builder 安装在 **Windows x64** 或 **macOS Apple Silicon（arm64）** 开发电脑上，把你的 Webman 项目构建为供 **Linux amd64** 使用的 `dist-aot/`。**看到 `PS ...>` 提示符，就是 Windows PowerShell：只复制下方 Windows PowerShell 代码块。macOS 的 `.tar.gz`、`set -e`、`./install.sh` 不能在 PowerShell 中运行。** 如果当前在旧版安装包解压目录，不必在此安装新版；可在普通下载目录打开 PowerShell。无需克隆工具仓库；GitHub 自动生成的 `Source code (zip)` 不是安装包。v0.2.2 用户请看[该版安装说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.2)；v0.2.1 用户请看[更早版本说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)。
+Webman AOT Builder 安装在 **Windows x64** 或 **macOS Apple Silicon（arm64）** 开发电脑上，把你的 Webman 项目构建为供 **Linux amd64** 使用的 `dist-aot/`。**看到 `PS ...>` 提示符，就是 Windows PowerShell：只复制下方 Windows PowerShell 代码块。macOS 的 `.tar.gz`、`set -e`、`./install.sh` 不能在 PowerShell 中运行。** 如果当前在旧版安装包解压目录，不必在此安装新版；可在普通下载目录打开 PowerShell。无需克隆工具仓库；GitHub 自动生成的 `Source code (zip)` 不是安装包。**新安装与旧版升级均按本页安装 v0.2.3；旧版说明仅供历史查阅。**
 
 ## 1. 选择一个安装包
 

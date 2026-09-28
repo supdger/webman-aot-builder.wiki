@@ -1,6 +1,8 @@
 # Webman AOT Builder v0.2.2
 
-[v0.2.2 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.2) 提供 macOS Apple Silicon 与 Windows x64 的轻量包、完整包和 [SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/SHA256SUMS)。首次使用请按 [v0.2.2 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.2) 选择开发机平台和包类型，校验下载文件，再安装。公开 Release 中八个资产的名称、大小和 SHA-256 已与正式构包文件核对；安装指南的四个安装包摘要与公开资产一致。
+> **历史版本，已由 v0.2.3 替代。已知问题：** Windows Git 正常检出为 CRLF 时，SaiAdmin 的 `support/bootstrap.php` 摘要检查会误拒构建；v0.2.3 已修复。新安装或旧版升级请使用 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install)；下方保留当时步骤和证据，不作为当前安装建议。
+
+[v0.2.2 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.2) 提供 macOS Apple Silicon 与 Windows x64 的轻量包、完整包和 [SHA256SUMS](https://github.com/supdger/webman-aot-builder/releases/download/v0.2.2/SHA256SUMS)。当时的 [v0.2.2 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.2) 保留为历史记录。公开 Release 中八个资产的名称、大小和 SHA-256 已与正式构包文件核对；安装指南的四个安装包摘要与公开资产一致。
 
 ## 这一版的变化
 

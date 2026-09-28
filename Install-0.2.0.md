@@ -1,5 +1,7 @@
 # v0.2.0 下载安装与构建
 
+> **历史版本，已由 v0.2.3 替代。** v0.2.0 的旧命令名与安装入口说明曾造成版本和终端混用。新安装或旧版升级请使用 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install)；下方保留当时步骤和证据，不作为当前安装建议。
+
 Webman AOT Builder 在 **macOS Apple Silicon（arm64）** 或 **Windows x64** 开发电脑上运行，输出给 **Linux amd64** 使用的 `dist-aot/`。先在开发电脑安装工具，再进入自己的 Webman 项目目录构建。无需克隆工具仓库；GitHub 自动生成的 `Source code (zip)` 不是安装包。
 
 ## 1. 选安装包

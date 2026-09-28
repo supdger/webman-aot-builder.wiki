@@ -1,6 +1,8 @@
 # 从源码制作 Webman AOT Builder 安装包
 
-本页给维护者或需要自行构包的人。只想编译自己的 Webman 项目，请使用 [v0.2.0 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.0) 下载已发布安装包；不必克隆源码。以下构包说明基于已发布的 [v0.2.0 源码](https://github.com/supdger/webman-aot-builder/tree/v0.2.0)，构包结果是本地新产物，需要自行验收，不能据此声称与 Release 资产逐字节相同。
+> **历史构包步骤，固定 v0.2.0。** 本页保留旧版源码构包方法，不作为当前安装入口。新安装或旧版升级请使用 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install)。
+
+本页给维护历史版本的人。只想编译自己的 Webman 项目，请使用 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install) 下载当前安装包；不必克隆源码。以下构包说明基于已发布的 [v0.2.0 源码](https://github.com/supdger/webman-aot-builder/tree/v0.2.0)，构包结果是本地新产物，需要自行验收，不能据此声称与 Release 资产逐字节相同。
 
 ## 源码能做什么
 

@@ -1,6 +1,8 @@
 # Webman AOT Builder v0.2.1
 
-[v0.2.1 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.1) 提供 macOS Apple Silicon 和 Windows x64 的轻量包、完整包。新用户请从[下载安装与构建](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)开始，那里分别写明「终端」和 PowerShell 的下载、校验、安装、卸载命令，以及安装包目录和 Webman 项目目录的区别。
+> **历史版本，已由 v0.2.3 替代。** 新安装或旧版升级请使用 [v0.2.3 安装指南](https://github.com/supdger/webman-aot-builder/wiki/Install)；下方保留当时步骤和证据，不作为当前安装建议。
+
+[v0.2.1 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.1) 提供 macOS Apple Silicon 和 Windows x64 的轻量包、完整包。当时的[下载安装与构建说明](https://github.com/supdger/webman-aot-builder/wiki/Install-0.2.1)保留为历史记录，分别写明「终端」和 PowerShell 的下载、校验、安装、卸载命令，以及安装包目录和 Webman 项目目录的区别。
 
 ## 这一版的变化
 
