@@ -1,5 +1,15 @@
 # 已验证的范围
 
+## v0.3.0 引导流程
+
+macOS Apple Silicon 与 Windows x64 的原生私有安装测试覆盖源码入口、轻量 / 完整包选择、独立 setup 下载、摘要与清单校验、新安装版本检查，以及实际 Webman 项目编译后自动 `verify`。开发候选的 [Windows 原生验收](https://github.com/supdger/webman-aot-builder/actions/runs/36411284414) 覆盖三条实际项目构建链、取消、项目失败、HTTP 404、证书失败和损坏摘要处理；此记录证明引导功能，不代表其开发候选包就是正式 v0.3.0 资产。
+
+[v0.3.0 正式 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.0) 的安装包固定于提交 `bfce7dfd4c2cdc7e803767f8cc396dfbe913b751`。发布后的 [Windows 原生验证](https://github.com/supdger/webman-aot-builder/actions/runs/36429738499) 从公开地址匿名下载精确 setup 和安装包，在独立空缓存中运行 setup：轻量、完整包均安装并检查新版本 0.3.0，完整包编译 109 个文件后自动验证通过。macOS Apple Silicon 同样从公开地址匿名下载 setup ZIP，运行其中的实际 command，在独立空缓存中下载完整包、私有安装 0.3.0，并重新编译 109 个文件后自动验证通过。两平台保留用户 PATH，临时子进程已结束；轻量 macOS 安装复用发布前同字节的原生验证。
+
+`verify` 检查构建产物的结构、完整性和工具报告的目标静态属性。本次引导流程的测试没有在 Linux 目标机启动生成程序，也没有验收数据库或业务接口；这部分按 [Linux 目标机验收](Linux-Acceptance) 执行。下方历史业务证据不自动延伸为 v0.3.0 的业务验收。
+
+## 历史证据
+
 以下表格主要是更名前形成的历史证据，固定提交与 Actions 运行不因仓库改名而变成 v0.2.0 的验收。v0.2.0 的验证摘要见 [发布说明](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0) 和 [Windows CI 运行](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981)。证据文件不进入默认分支的源码下载 ZIP，
 也不进入安装包。
 
