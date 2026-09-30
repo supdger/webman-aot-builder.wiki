@@ -1,6 +1,10 @@
 # 测试与验证范围
 
-## 按版本与验收层查看
+## 当前状态
+
+当前处于开发阶段，已有安装和使用失败反馈，完整使用流程尚未验收通过。下方检查只说明对应输入曾完成哪些验证，不能证明当前下载包或自己的项目已正常可用。固定版本、提交和运行记录用于追溯。
+
+## 历史输入与验收层
 
 | 版本 / 输入 | 安装与编译 | 产物静态校验 | Linux 启动与业务 |
 | --- | --- | --- | --- |
@@ -21,7 +25,7 @@ macOS Apple Silicon 与 Windows x64 的原生私有安装测试覆盖源码入�
 
 ## 历史证据
 
-以下表格主要是更名前形成的历史证据，固定提交与 Actions 运行不因仓库改名而变成 v0.2.0 的验收。v0.2.0 的验证摘要见 [发布说明](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.0) 和 [Windows CI 运行](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981)。证据文件不进入默认分支的源码下载 ZIP，
+以下表格主要是更名前形成的历史证据，固定提交与 Actions 运行不因仓库改名而变成 v0.2.0 的验收。v0.2.0 的验证摘要见 [历史 Release 记录](https://github.com/supdger/webman-aot-builder/releases/tag/v0.2.0) 和 [Windows CI 运行](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981)。证据文件不进入默认分支的源码下载 ZIP，
 也不进入安装包。
 
 | 检查 | 已有证据 | 边界 |
@@ -39,3 +43,18 @@ macOS Apple Silicon 与 Windows x64 的原生私有安装测试覆盖源码入�
 当前版本命令为 `webman-aot verify`；它证明包结构和覆盖清单，不等于
 目标机业务验收。新增插件、
 更换依赖版本或修改业务代码后，应重新编译并执行项目自己的接口回归。
+
+## 合并的历史原生平台记录
+
+以下是旧发行说明中的独立测试记录，只限当时输入，不能延伸为当前安装正常或全部业务通过。
+
+| 当时检查 | 固定记录 | 范围与限制 |
+| --- | --- | --- |
+| 命名与安装路径迁移后的包对照 | [运行 36302109981](https://github.com/supdger/webman-aot-builder/actions/runs/36302109981) | 轻量/完整包内容、安装卸载、旧状态保留、中立 Webman 构建与静态回放；外层 ZIP 不是逐字节复现 |
+| 带空格的安装路径 | [运行 36313146404](https://github.com/supdger/webman-aot-builder/actions/runs/36313146404) | 当时产品树的两种包、安装与构建校验；不代表所有特殊字符路径 |
+| 旧代次与同名命令升级 | [候选 36327435709](https://github.com/supdger/webman-aot-builder/actions/runs/36327435709) · [构包 36328243266](https://github.com/supdger/webman-aot-builder/actions/runs/36328243266) | 候选操作与正式构包是不同输入身份，需分开追溯 |
+| 空缓存公开轻量包 | [运行 36329786002](https://github.com/supdger/webman-aot-builder/actions/runs/36329786002) | 下载组件、摘要检查、中立项目编译与校验；未代替目标业务 |
+| Windows CRLF SaiAdmin 输入 | [候选 36341464889](https://github.com/supdger/webman-aot-builder/actions/runs/36341464889) | 构建与产物验证；不等于全部 SaiAdmin 依赖组合 |
+| 后续正式构包与公开空缓存 | [构包 36367331390](https://github.com/supdger/webman-aot-builder/actions/runs/36367331390) · [在线验收 36369197969](https://github.com/supdger/webman-aot-builder/actions/runs/36369197969) | 正式包身份、安装与组件下载的历史结果；运行平台与业务范围按原记录确认 |
+
+历史轻量/完整包的大小和摘要以相应 Release 的资产及校验清单为准；不在常设操作指南复制一份需要逐版同步的资产表。运行时重链接材料的固定摘要是可复现证据，仍保留在专门的[来源页面](MacOS-Runtime-Source)。

@@ -21,6 +21,6 @@
 - [测试与验证范围](Verification)
 - [运行时源码与许可证](MacOS-Runtime-Source)
 
-## 版本记录
+## 开发状态与记录
 - [CHANGELOG](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)
-- [历史版本索引](History)
+- [开发状态与历史记录](History)

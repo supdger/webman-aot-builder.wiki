@@ -1,13 +1,13 @@
-# 历史版本索引
+# 开发状态与历史记录
 
-当前指南固定针对 v0.3.0。以下版本页保留原地址与当时输入；不要直接将历史步骤、资产摘要或运行结果套用于其他版本。
+当前处于开发阶段，已有安装和使用失败反馈，完整使用流程尚未验收通过。公开包中的具体修复与实际适用范围需要结合对应记录核对。
 
-| 版本 | 页面 |
-| --- | --- |
-| v0.3.0 | [发行说明](Release-0.3.0) · [安装](Install-0.3.0) · [源码构包](Build-from-source-0.3.0) |
-| v0.2.3 | [发行说明](Release-0.2.3) · [安装](Install-0.2.3) · [源码构包](Build-from-source-0.2.3) |
-| v0.2.2 | [发行说明](Release-0.2.2) · [安装](Install-0.2.2) |
-| v0.2.1 | [发行说明](Release-0.2.1) · [安装](Install-0.2.1) |
-| v0.2.0 | [发行说明](Release-0.2.0) · [安装](Install-0.2.0) · [源码构包](Build-from-source-0.2.0) |
+## 使用与问题定位
 
-更早 v0.1.x 的证据见[验证范围](Verification)和[运行时源码材料](MacOS-Runtime-Source)。行为变更以[CHANGELOG](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)和对应 Release 为准。
+安装步骤见[安装入口](Install)，项目构建见[构建 Webman](Build-Webman)或[构建 SaiAdmin](Build-SaiAdmin)，目标服务器操作见[部署到 Linux](Deploy-Linux)。失败时按[常见问题](Troubleshooting)保留实际阶段和日志，不能仅凭版本输出或静态校验认定问题已解决。
+
+## 历史记录
+
+[发布记录](https://github.com/supdger/webman-aot-builder/releases)提供资产与每次修复说明；[CHANGELOG](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)记录用户可观察的行为变化。发布记录并不代替完整使用流程验收。
+
+已有原生平台测试、固定提交及 Linux 运行记录集中在[测试与验证范围](Verification)，每项标明输入和限制。运行时源码、许可证与重链接材料见[来源页面](MacOS-Runtime-Source)。历史材料用于追溯，不作为当前操作推荐。

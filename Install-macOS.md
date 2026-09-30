@@ -1,14 +1,18 @@
-# macOS 安装 v0.3.0
+# macOS 安装
+
+当前安装流程用于开发验证，已知使用问题和验证范围见[开发状态](History)及[验证范围](Verification)。
 
 目标是安装工具，并按需构建一个已准备好的项目。先确认开发机符合[支持平台](Compatibility)。需要联网下载 setup 和安装包；目标项目需先完成 Composer 依赖安装。
 
 ## 下载与启动
 
-下载 [setup](https://github.com/supdger/webman-aot-builder/releases/download/v0.3.0/webman-aot-builder-0.3.0-macos-arm64-setup.zip)，在 **macOS Apple Silicon 的终端** 进入下载目录后执行：
+从[下载与发布记录](https://github.com/supdger/webman-aot-builder/releases)的资产列表找名称以 `-macos-arm64-setup.zip` 结尾的 setup。不要下载 Windows 包或 components 包代替入口。将它放到一个单独的下载目录；该目录只保留这一个 setup ZIP，避免匹配多个包。
+
+在 **macOS Apple Silicon 的终端**进入该目录，先解压，再运行解出的入口。下面用通配符匹配实际下载的名称，不需要手动改版本号：
 
 ```sh
-unzip -o webman-aot-builder-0.3.0-macos-arm64-setup.zip
-sh ./webman-aot-builder-0.3.0-macos-arm64-setup.command
+unzip webman-aot-builder-*-macos-arm64-setup.zip
+sh ./webman-aot-builder-*-macos-arm64-setup.command
 ```
 
 已有工具源码时，使用[源码制作安装包入口](Build-from-source)。
@@ -22,8 +26,8 @@ sh ./webman-aot-builder-0.3.0-macos-arm64-setup.command
 
 ## 成功结果与下一步
 
-“项目构建与校验成功”和显示的 `dist-aot/` 路径表示本机流程完成。整个目录是部署产物；接着按[部署到 Linux](Deploy-Linux)检查配置、启动和业务接口。
+“项目构建与校验成功”和显示的 `dist-aot/` 路径只表示入口报告的本机流程完成，不能替代自己的项目验收。整个目录是部署产物；接着按[部署到 Linux](Deploy-Linux)检查配置、启动和业务接口。
 
-重新打开终端，运行 `webman-aot version` 应显示 `webman-aot 0.3.0`。以后从项目根目录按[构建 Webman](Build-Webman)或[构建 SaiAdmin](Build-SaiAdmin)执行。默认安装位置与卸载见[升级与卸载](Upgrade-Uninstall)。
+重新打开终端，运行 `webman-aot version` 核对实际安装的工具标识；应与所选包相符，但版本输出不证明项目能正常构建或运行。以后从项目根目录按[构建 Webman](Build-Webman)或[构建 SaiAdmin](Build-SaiAdmin)执行。默认安装位置与卸载见[升级与卸载](Upgrade-Uninstall)。
 
 失败时保留入口显示的阶段、原因和本机日志路径，按[常见问题](Troubleshooting)处理；日志不会自动上传。

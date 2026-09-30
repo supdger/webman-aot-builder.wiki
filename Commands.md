@@ -1,4 +1,4 @@
-# 命令参考（v0.3.0）
+# 命令参考
 
 下表适用于 macOS Apple Silicon 终端和 Windows x64 PowerShell / CMD，工具已安装且入口可用。普通使用者保留原生阶段和错误输出；`--json` / `--format=json` 供机器读取。
 
