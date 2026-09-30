@@ -1,4 +1,6 @@
-# macOS 运行时源码与重链接材料
+# macOS 运行时源码与许可证
+
+本页是开发者材料，普通安装无需下载重链接归档。以下材料固定对应历史 v0.2.0 / v0.1.2，不将旧资产摘要或重链接记录当作 v0.3.0 的新验证。v0.3.0 Release 未列出独立重链接材料资产；运行时来源与摘要以该版本的 [runtime lock](https://github.com/supdger/webman-aot-builder/blob/v0.3.0/installer/runtime.lock.json) 为准。
 
 ## v0.2.0 macOS runtime provenance
 
@@ -6,12 +8,6 @@ v0.2.0 的 Mac ARM64 CLI 和独立 compiler-driver 从 PHP 8.4.25、
 static-php-cli 2.8.5 的锁定输入重新构建。构建使用 `/opt/webman-aot-builder/compiler-php`、
 `/usr/src/webman-aot-builder` 和 `org.webman-aot-builder.cli-php` 标识。
 新 CLI 与 driver 的摘要已写入 `installer/runtime.lock.json`。
-
-发布前候选在工作区的路径为：
-
-```text
-dist/installers/v0.2.0-rename-candidate-20260927-r4/webman-aot-builder-0.2.0-macos-php-relink-materials.tar.gz
-```
 
 Release 资产名称为 `webman-aot-builder-0.2.0-macos-php-relink-materials.tar.gz`。
 文件大小为 **137,607,655 bytes**，SHA-256 为

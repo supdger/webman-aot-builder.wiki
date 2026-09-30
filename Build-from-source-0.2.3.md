@@ -164,4 +164,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Local package installation failed.' }
 
 安装后用 `webman-aot version` 确认 0.2.3，在任意目录运行普通 `webman-aot doctor`。轻量包自动准备缺失组件，无需 `--repair`；完整包离线准备。再到**自己的 Webman 项目根目录**运行 `webman-aot build` 和 `webman-aot verify`。Linux 目标机启动与业务接口仍须单独验收。
 
-本页 macOS 轻量包步骤已从新建的固定 tag checkout 和公开输入实际构包，核对 137 个 payload 摘要，并通过隔离安装和 0.2.3 版本检查。本轮未重复执行 Windows 源码构包或 macOS 完整包命令；Windows 复用同脚本和锁定输入的 [正式构包 CI 记录](https://github.com/supdger/webman-aot-builder/actions/runs/36367331390)，完整包的既有构包与安装结果见 [v0.2.3 验证范围](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.3)。这些记录不代表每次本地源码构包都已通过。
+本页 macOS 轻量包步骤已从新建的固定 tag checkout 和公开输入实际构包，核对 137 个 payload 摘要，并通过隔离安装和 0.2.3 版本检查。该记录未覆盖 Windows 源码构包或 macOS 完整包命令；Windows 复用同脚本和锁定输入的 [正式构包 CI 记录](https://github.com/supdger/webman-aot-builder/actions/runs/36367331390)，完整包的既有构包与安装结果见 [v0.2.3 验证范围](https://github.com/supdger/webman-aot-builder/wiki/Release-0.2.3)。这些记录不代表每次本地源码构包都已通过。
