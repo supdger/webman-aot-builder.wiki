@@ -52,6 +52,58 @@ CMD 中执行 `build.cmd` 即可。入口自动准备 Windows 运行环境、下
 
 构包、安装及业务验收是不同结果；已有证据与未闭合范围见[测试与验证范围](Verification)。
 
+## v0.3.2 实机测试记录
+
+2026-09-30，用户提供了 macOS Apple Silicon 实机安装、构建 SaiAdmin 项目以及 Linux x86_64 服务器启动的终端记录。此次使用 [v0.3.2 正式轻量安装包](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.2)，从包内 `install.command` 安装并选择构建项目；不是从源码制作安装包的测试。以下仅摘录关键节点，省略重复的文件清单、逐文件编译输出及等待状态；用户名、主机名和本机绝对目录不公开，产物路径统一标记为 `<项目目录>/dist-aot`。
+
+### Mac 实机：安装、准备工具链与构建
+
+| 阶段 | 本次终端记录结果 |
+| --- | --- |
+| 安装与版本确认 | 包内 SHA-256 校验通过；安装耗时 0.8 秒、退出码 0；版本为 `webman-aot 0.3.2`。 |
+| 下载并准备锁定组件 | 下载 260,125,613 字节，23 秒到达 100%；解包并校验 7614/7614 条目，工具链启用成功。 |
+| 编译 | 2063/2063 个编译单元完成，编译进程耗时 529.8 秒、退出码 0。 |
+| 构建与打包 | 总耗时 582.3 秒、退出码 0；生成 `dist-aot/`。 |
+| 产物校验 | 耗时 0.8 秒、退出码 0；检查本机构建产物结构和完整性及工具报告的目标静态属性。 |
+
+原始关键节点摘录；最后的产物路径仅做脱敏替换：
+
+```text
+Package contents SHA-256 verified.
+[成功] 校验包并安装，耗时 0.8 秒，退出码 0
+webman-aot 0.3.2
+[prepare] 260125613 / 260125613 bytes (100.0%); 9.79 MiB/s; preparation elapsed 23s
+[prepare] Extracted 7614/7614 verified entries
+[prepare] Minimal component SHA-256 verification complete
+[prepare] Minimal toolchain activated and ready.
+[2063/2063] 100% extension-webman_server.cc
+Successfully compiled 2063 files
+[build] Compiler process completed in 529.8s; exit code 0.
+[成功] 构建项目，耗时 582.3 秒，退出码 0
+[成功] 校验本次项目产物，耗时 0.8 秒，退出码 0
+实际校验范围：本机构建产物结构和完整性
+项目构建与校验成功。
+产物位置：<项目目录>/dist-aot
+```
+
+构建日志报告的 `server` SHA-256 为 `7dc3c84ef3cab67d229aab4a379fa9b8609b5e0c1b6bad1735d0aeca0f213707`。这标识 Mac 构建结果；下方服务器启动记录没有附带服务器端 SHA-256 输出，因此尚未以服务器端摘要复核部署文件身份。
+
+### Linux 实机：服务启动
+
+用户将产物部署到 Linux x86_64 服务器，在产物目录执行 `./start.sh`。原有 8787 端口已被其他 PHP 服务占用；调整外置配置后，本次实际监听的是 `0.0.0.0:8788`。
+
+以下摘录启动结果；进程用户名替换为 `<用户>`，其他版本、监听地址、worker 数和状态保留原记录：
+
+```text
+Workerman[main.php] start in DEBUG mode
+Workerman/5.2.2         PHP/8.4.25 (JIT off)          Linux/5.10.134-16.3.al8.x86_64
+event-loop  proto       user        worker      listen                 count       state
+select      tcp         <用户>      webman      http://0.0.0.0:8788    8            [OK]
+Press Ctrl+C to stop. Start success.
+```
+
+此记录证明程序在该 Linux 服务器执行、进入 Workerman 启动流程并报告 8 个 worker 启动成功。**目前结论是 Linux 启动通过**，还没有 HTTP 请求响应、数据库连接、登录或其他业务接口的验收记录。原日志同时包含 Carbon / ThinkPHP 返回类型、Brick 抽象静态方法和 Finder callable 的 `Deprecated` / `Warning`；这些告警没有阻止本次启动，但尚未完成影响核查，不能将本次结果描述为“无告警”或“业务全部通过”。继续验证按 [Linux 目标机验收](Linux-Acceptance) 执行。
+
 ## 构包维护与复现
 
 构包锁定的输入来自 `toolchain.lock.json`、`toolchain/minimal-components.lock.json` 和 `installer/runtime.lock.json`。`tools/package-installers.php` 制作工具包，`tools/package-setup.php` 制作指向实际资产的 setup；入口统一驱动这些步骤。组件锁升级需要同时核对上游身份、源资产大小与摘要、许可证及两种包的实际内容；不能只换下载地址。
