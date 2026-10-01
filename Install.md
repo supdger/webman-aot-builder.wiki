@@ -7,46 +7,51 @@
 发布记录与历史验证边界见[开发状态与历史记录](History)。本页保留原 `Install` 地址。
 
 
-## Composer 全局入口（0.3.5）
+## Composer：安装后直接进入项目引导
 
-Composer 入口与仓库标签共用 0.3.5，使用固定的 0.3.2 完整运行时；可安装版本以 [Packagist 包页面](https://packagist.org/packages/supdger/webman-aot-builder)为准。支持 macOS Apple Silicon / Windows x64 构建宿主，需要系统 PHP 8.1+ 和 Composer；macOS 还需 curl/tar，Windows 需 curl.exe 和 Windows PowerShell 5.1。新入口已在 PHP 8.4/macOS 验证，PHP 8.1 与 Windows 真机验收尚未完成。
+包名为 `supdger/webman-aot-builder`，入口 0.3.6 使用固定 0.3.2 完整运行时。开发机需系统 PHP 8.1+、Composer，以及 macOS curl/tar 或 Windows curl.exe/PowerShell 5.1。PHP 8.4/macOS 已验证，PHP 8.1 和 Windows 真机验收仍未完成。
 
-```sh
-composer global require supdger/webman-aot-builder:^0.3.5
-composer global config bin-dir --absolute
-```
+复制整段执行，安装成功后直接启动同一个引导入口；程序自动识别系统、准备对应组件，随后选择项目目录。
 
-将输出的 bin 目录加入终端 PATH。已有旧版同名命令时，Composer bin 目录须放在旧目录之前；也可直接使用代理完整路径。先确认新入口版本：
-
-macOS：
+macOS 终端：
 
 ```sh
-aot_bin="$(composer global config bin-dir --absolute)"
-"$aot_bin/webman-aot" --version
+composer global require supdger/webman-aot-builder:^0.3.6 &&
+composer global exec -- webman-aot guide
 ```
 
-Windows PowerShell：
+Windows PowerShell（兼容 5.1）：
 
 ```powershell
-$aotBin = (composer global config bin-dir --absolute).Trim()
-& (Join-Path $aotBin 'webman-aot.bat') --version
+composer global require supdger/webman-aot-builder:^0.3.6
+if ($LASTEXITCODE -eq 0) {
+    composer global exec -- webman-aot guide
+}
 ```
 
-应显示入口 0.3.5、目标构建器 0.3.2；`--version` 不联网，也不表示运行时已安装。0.3.5 是仓库标签和 Composer 命令入口版本，完整运行时固定为已验收的 0.3.2，不重打旧版资源。Composer 默认取得原 Release 的小入口 ZIP，`--prefer-source` 会取得整个源码仓库。仅入口的补充发行不设为 latest，原 setup 完整资源入口继续保留。
-
-在包含 `composer.json`、`composer.lock`、`start.php` 的项目根目录运行 `webman-aot build`；SaiAdmin 使用 `webman-aot build --profile=saiadmin`。项目依赖需先安装。首次交互执行会准备完整运行时，显示下载、校验和安装进度，准备成功后在原目录执行原参数。后续可运行 `webman-aot doctor` 检查环境。
-
-网络连续失败时入口显示对应完整包文件名与下载链接，下载后按回车检查常规 Downloads，或拖入完整路径；自定义下载目录请明确输入。也可离线准备：
+已安装者，或下次使用时，只运行同一条命令：
 
 ```sh
+composer global exec -- webman-aot guide
+```
+
+不需要查找代理路径、区分资源架构或修改 PATH；已配置 Composer 命令目录的终端也可直接运行 `webman-aot`。菜单可选开始、导入完整包或结束；开始会复用已就绪资源，首次显示真实下载、校验和安装进度，准备成功后直接进入项目菜单。
+
+选择已完成 `composer install` 的 Webman 项目目录，须包含 `composer.json`、`composer.lock`、`start.php` 和 `app/`。构建后自动校验并显示 `dist-aot/`；失败保留本机日志和原退出码，可重试或重选。菜单本机校验不代表 Linux 部署或数据库、登录等业务验收。
+
+网络失败会显示所需完整包文件名与链接，可在同一流程输入/拖入完整路径，或回车检查常规 Downloads。完整包来自 [v0.3.2](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.2)，文件为 `webman-aot-builder-0.3.2-full-macos-arm64.tar.gz` 或 `webman-aot-builder-0.3.2-full-windows-x86_64.zip`；程序自动选择当前开发机，导入时验证大小、SHA-256、版本和平台。`components.zip` 不是完整安装包。
+
+私有目录为 macOS `~/Library/Application Support/webman-aot-composer` 或 Windows `%LOCALAPPDATA%/webman-aot-composer`，不会覆盖旧安装或修改 PATH；已有无本入口所有权的目录拒绝接管。非终端无参不交互、不下载、不写状态。显式 guide 只在打开真实连接的控制台后恢复交互；`--non-interactive`、`COMPOSER_NO_INTERACTION=1`、`CI=1` 禁止恢复。
+
+需要自定义构建参数时，在项目目录使用 `webman-aot build`；SaiAdmin 使用 `--profile=saiadmin`，或通过官方 `composer global exec -- webman-aot build --profile=saiadmin`。自动化环境可先准备：
+
+```sh
+webman-aot setup --yes --non-interactive
+# 或导入已下载完整包
 webman-aot setup --archive="/完整安装包路径" --non-interactive
 ```
 
-完整包必须来自 [v0.3.2](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.2)，文件为 `webman-aot-builder-0.3.2-full-macos-arm64.tar.gz` 或 `webman-aot-builder-0.3.2-full-windows-x86_64.zip`；入口校验固定大小、SHA-256、版本和平台。`components.zip` 不是安装器，不能替代完整包。无镜像自动切换，也不提供编译断点续跑。
-
-默认私有目录为 macOS 的 `~/Library/Application Support/webman-aot-composer` 或 Windows 的 `%LOCALAPPDATA%/webman-aot-composer`，不会覆盖旧安装、不改系统 PATH。需要隔离目录时使用 `webman-aot setup --state-dir="目录" --archive="完整包路径" --non-interactive`；后续命令的全局选项须前置：`webman-aot --state-dir="目录" --non-interactive doctor`。已有运行时但没有本入口所有权标记的目录会被拒绝接管。
-
-非交互环境缺资源会清晰退出而不等待输入；可以先执行 `webman-aot setup --yes --non-interactive` 在线准备，或用上述离线包命令。
+隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。0.3.6 只提供轻量 Composer ZIP，完整运行时仍为 0.3.2，补充发行不设为 latest，不重打旧资源。
 
 ## v0.3.2 选包与结果
 
@@ -86,4 +91,4 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 若找不到“仍要打开”，重新双击一次文件，再回到该设置页面；该按钮通常只在尝试打开后约一小时内显示。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。以上步骤适用于“无法验证”提示；若提示“将损坏你的电脑”或“文件已损坏”，请停止安装，重新下载并核对校验值。
 
 
-需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)运行 Composer 代理的完整路径；逐项确认旧原生项，保留 Composer 全局包。原生 0.3.2 完整包没有本次新增的逐项卸载命令。
+需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)逐项确认旧原生项，保留 Composer 全局包。原生 0.3.2 完整包没有本次新增的逐项卸载命令。
