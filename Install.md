@@ -7,12 +7,12 @@
 发布记录与历史验证边界见[开发状态与历史记录](History)。本页保留原 `Install` 地址。
 
 
-## Composer 全局入口（0.3.3）
+## Composer 全局入口（0.3.4）
 
-Composer 入口与仓库标签共用 0.3.3，使用固定的 0.3.2 完整运行时；可安装版本以 [Packagist 包页面](https://packagist.org/packages/saiadmin/webman-aot-builder)为准。支持 macOS Apple Silicon / Windows x64 构建宿主，需要系统 PHP 8.1+ 和 Composer；macOS 还需 curl/tar，Windows 需 curl.exe 和 Windows PowerShell 5.1。新入口已在 PHP 8.4/macOS 验证，PHP 8.1 与 Windows 真机验收尚未完成。
+Composer 入口与仓库标签共用 0.3.4，使用固定的 0.3.2 完整运行时；可安装版本以 [Packagist 包页面](https://packagist.org/packages/saiadmin/webman-aot-builder)为准。支持 macOS Apple Silicon / Windows x64 构建宿主，需要系统 PHP 8.1+ 和 Composer；macOS 还需 curl/tar，Windows 需 curl.exe 和 Windows PowerShell 5.1。新入口已在 PHP 8.4/macOS 验证，PHP 8.1 与 Windows 真机验收尚未完成。
 
 ```sh
-composer global require saiadmin/webman-aot-builder:^0.3.3
+composer global require saiadmin/webman-aot-builder:^0.3.4
 composer global config bin-dir --absolute
 ```
 
@@ -28,11 +28,11 @@ aot_bin="$(composer global config bin-dir --absolute)"
 Windows PowerShell：
 
 ```powershell
-$aotBin = composer global config bin-dir --absolute
+$aotBin = (composer global config bin-dir --absolute).Trim()
 & (Join-Path $aotBin 'webman-aot.bat') --version
 ```
 
-应显示入口 0.3.3、目标构建器 0.3.2；`--version` 不联网，也不表示运行时已安装。0.3.3 是仓库标签和 Composer 命令入口版本，完整运行时固定为已验收的 0.3.2，不重打旧版资源。Composer 默认取得原 Release 的小入口 ZIP，`--prefer-source` 会取得整个源码仓库。仅入口的补充发行不设为 latest，原 setup 完整资源入口继续保留。
+应显示入口 0.3.4、目标构建器 0.3.2；`--version` 不联网，也不表示运行时已安装。0.3.4 是仓库标签和 Composer 命令入口版本，完整运行时固定为已验收的 0.3.2，不重打旧版资源。Composer 默认取得原 Release 的小入口 ZIP，`--prefer-source` 会取得整个源码仓库。仅入口的补充发行不设为 latest，原 setup 完整资源入口继续保留。
 
 在包含 `composer.json`、`composer.lock`、`start.php` 的项目根目录运行 `webman-aot build`；SaiAdmin 使用 `webman-aot build --profile=saiadmin`。项目依赖需先安装。首次交互执行会准备完整运行时，显示下载、校验和安装进度，准备成功后在原目录执行原参数。后续可运行 `webman-aot doctor` 检查环境。
 
@@ -84,3 +84,6 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 5. 终端打开后，按安装器提示继续。
 
 若找不到“仍要打开”，重新双击一次文件，再回到该设置页面；该按钮通常只在尝试打开后约一小时内显示。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。以上步骤适用于“无法验证”提示；若提示“将损坏你的电脑”或“文件已损坏”，请停止安装，重新下载并核对校验值。
+
+
+需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)运行 Composer 代理的完整路径；逐项确认旧原生项，保留 Composer 全局包。原生 0.3.2 完整包没有本次新增的逐项卸载命令。
