@@ -11,8 +11,6 @@
 
 Composer 入口与仓库标签共用 0.3.5，使用固定的 0.3.2 完整运行时；可安装版本以 [Packagist 包页面](https://packagist.org/packages/supdger/webman-aot-builder)为准。支持 macOS Apple Silicon / Windows x64 构建宿主，需要系统 PHP 8.1+ 和 Composer；macOS 还需 curl/tar，Windows 需 curl.exe 和 Windows PowerShell 5.1。新入口已在 PHP 8.4/macOS 验证，PHP 8.1 与 Windows 真机验收尚未完成。
 
-工具归属为 supdger，SaiAdmin 表示业务兼容生态。已安装旧 `saiadmin/webman-aot-builder` 时，先 `composer global remove saiadmin/webman-aot-builder`，再安装下面的正确包；[迁移与清理步骤](Upgrade-Uninstall)。
-
 ```sh
 composer global require supdger/webman-aot-builder:^0.3.5
 composer global config bin-dir --absolute

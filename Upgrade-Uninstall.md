@@ -19,14 +19,6 @@
 
 先安装轻量 Composer 入口。它无需准备完整运行时即可列出和卸载旧版本；旧原生 0.3.2 与 Composer 0.3.3 不包含此功能。新入口仍使用固定的 0.3.2 完整运行时，本次没有重发完整原生安装包。
 
-已安装旧 `saiadmin/webman-aot-builder` 时，先移除错误旧全局包：
-
-```sh
-composer global remove saiadmin/webman-aot-builder
-```
-
-随后安装正确的 `supdger/webman-aot-builder`。两个包共用 `webman-aot` 命令名，先移除旧包可避免代理碰撞；旧状态暂时保留，下面的新代理可将它单独列项并清理。新 setup 不会接管旧 owner，须明确确认卸载旧状态后才重新准备。旧发行标签、下载资产和历史包记录保留。
-
 Windows PowerShell 中依次运行：
 
 ```powershell
@@ -39,7 +31,7 @@ $aotBin = (composer global config bin-dir --absolute).Trim()
 & (Join-Path $aotBin 'webman-aot.bat') --version
 ```
 
-从 Composer 代理的完整路径启动，避免 PATH 中旧同名命令抢先执行。卸载时对核对过的旧原生版本、旧命令、备份或“saiadmin/webman-aot-builder”私有状态输入 `y`，对 **“Composer 全局包（supdger/webman-aot-builder）”输入 `n`**，保留新入口。每项回车或 `n` 保留，`q` 结束并保留余项；EOF 或非交互环境不会默认删除，不支持免确认全删。
+从 Composer 代理的完整路径启动，避免 PATH 中旧同名命令抢先执行。卸载时对核对过的旧原生版本、旧命令或备份输入 `y`，对 **“Composer 全局包（supdger/webman-aot-builder）”输入 `n`**，保留新入口。每项回车或 `n` 保留，`q` 结束并保留余项；EOF 或非交互环境不会默认删除，不支持免确认全删。
 
 macOS 终端的相同流程：
 
@@ -62,7 +54,7 @@ macOS 可在上述代理命令后加 `--home="原生数据目录" --bin-dir="命
 
 卸载完成会列出删除/失败计数及重新发现的剩余路径；失败返回非零，可检查提示路径后重试。
 
-无法证明归属的旧文件显示“未知”并保留，须先核对其来源再处理精确路径；不运行它探版本。Composer 全局包只移除本次明确确认的 `supdger/webman-aot-builder` 或历史 `saiadmin/webman-aot-builder` 项，禁用 scripts/plugins，其他全局工具保留。状态目录只删除所有权白名单，安装锁 `setup.lock`、状态根与额外用户文件保留，避免并发安装换用另一把锁。项目 `dist-aot/`、源码、共享工具链、日志与 PATH 始终保留，已空的 PATH 目录可在核对后自行整理。
+无法证明归属的旧文件显示“未知”并保留，须先核对其来源再处理精确路径；不运行它探版本。Composer 全局包只移除本次明确确认的项目，禁用 scripts/plugins，其他全局工具保留。状态目录只删除所有权白名单，安装锁 `setup.lock`、状态根与额外用户文件保留，避免并发安装换用另一把锁。项目 `dist-aot/`、源码、共享工具链、日志与 PATH 始终保留，已空的 PATH 目录可在核对后自行整理。
 
 
 ## 原生 0.3.2 历史卸载脚本
