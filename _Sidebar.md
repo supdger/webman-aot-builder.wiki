@@ -1,6 +1,7 @@
 ## 开始使用
 - [首页](Home)
 - [支持平台与兼容性](Compatibility)
+- [安装入口与 Composer](Install)
 - [macOS 安装](Install-macOS)
 - [Windows 安装](Install-Windows)
 
