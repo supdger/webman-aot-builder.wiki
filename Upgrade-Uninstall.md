@@ -21,8 +21,10 @@
 
 Windows PowerShell 中依次运行：
 
+本清理流程使用 `--no-scripts` 跳过自动项目菜单，先逐项清理旧安装。
+
 ```powershell
-composer global require supdger/webman-aot-builder:^0.3.5
+composer global require supdger/webman-aot-builder:^0.3.7 --no-scripts
 if ($LASTEXITCODE -ne 0) { throw 'Composer 安装失败，未开始卸载。' }
 $aotBin = (composer global config bin-dir --absolute).Trim()
 & (Join-Path $aotBin 'webman-aot.bat') uninstall --list
@@ -36,7 +38,7 @@ $aotBin = (composer global config bin-dir --absolute).Trim()
 macOS 终端的相同流程：
 
 ```sh
-composer global require supdger/webman-aot-builder:^0.3.5 || exit "$?"
+composer global require supdger/webman-aot-builder:^0.3.7 --no-scripts || exit "$?"
 aot_bin="$(composer global config bin-dir --absolute)"
 "$aot_bin/webman-aot" uninstall --list
 "$aot_bin/webman-aot" uninstall
@@ -44,7 +46,7 @@ aot_bin="$(composer global config bin-dir --absolute)"
 "$aot_bin/webman-aot" --version
 ```
 
-最后一次列表会说明哪些版本和入口还保留，版本应显示 Composer 入口 0.3.5、目标构建器 0.3.2。如选择了卸载 Composer 全局包，重新执行 `composer global require`，再取得 bin 目录。想重新准备私有运行时时可选择卸载有所有权标记的 Composer 状态项；安装锁、额外文件及共享工具链仍保留。之后进入自己的项目目录，按[构建 Webman](Build-Webman)或[SaiAdmin](Build-SaiAdmin)运行完整代理路径下的 `build`。
+最后一次列表会说明哪些版本和入口还保留，版本应显示 Composer 入口 0.3.7、目标构建器 0.3.2。如选择了卸载 Composer 全局包，重新执行 `composer global require`，再取得 bin 目录。想重新准备私有运行时时可选择卸载有所有权标记的 Composer 状态项；安装锁、额外文件及共享工具链仍保留。之后进入自己的项目目录，按[构建 Webman](Build-Webman)或[SaiAdmin](Build-SaiAdmin)运行完整代理路径下的 `build`。
 
 列表会显示安装方式、从文件读取的版本、绝对路径与归属判断；不运行旧命令探版本。已知位置包括两代原生标准数据目录、current、升级/回滚代次、历史安装备份、PATH 固定入口以及 Composer 私有状态和全局包。重复路径会去重；不搜索整块磁盘，放在自定义位置的安装需明确指定目录。
 

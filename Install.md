@@ -9,25 +9,17 @@
 
 ## Composer：安装后直接进入项目引导
 
-包名为 `supdger/webman-aot-builder`，入口 0.3.6 使用固定 0.3.2 完整运行时。开发机需系统 PHP 8.1+、Composer，以及 macOS curl/tar 或 Windows curl.exe/PowerShell 5.1。PHP 8.4/macOS 已验证，PHP 8.1 和 Windows 真机验收仍未完成。
+包名为 `supdger/webman-aot-builder`，入口 0.3.7 使用固定 0.3.2 完整运行时。开发机需系统 PHP 8.1+、Composer 2.5.3+，以及 macOS curl/tar 或 Windows curl.exe/PowerShell 5.1。PHP 8.4/Composer 2.9.5/macOS 已验证，PHP 8.1 和 Windows 真机验收仍未完成。
 
-复制整段执行，安装成功后直接启动同一个引导入口；程序自动识别系统、准备对应组件，随后选择项目目录。
-
-macOS 终端：
+在 macOS 终端或 Windows PowerShell 运行同一条安装命令：
 
 ```sh
-composer global require supdger/webman-aot-builder:^0.3.6 &&
-composer global exec -- webman-aot guide
+composer global require supdger/webman-aot-builder
 ```
 
-Windows PowerShell（兼容 5.1）：
+首次 Composer 询问是否信任 `supdger/webman-aot-builder` 插件时输入 `y`。这是 Composer 自己的信任确认；包安装与自动加载完成后，程序自动识别系统并打开资源菜单，随后进入已有项目流程。重复运行这条普通安装命令也会打开菜单，已保存信任后不重复询问。
 
-```powershell
-composer global require supdger/webman-aot-builder:^0.3.6
-if ($LASTEXITCODE -eq 0) {
-    composer global exec -- webman-aot guide
-}
-```
+若选择 `n` 或 `d`，仅安装普通入口，之后可以用下方命令主动启动。非交互、CI、`--no-plugins`、`--no-scripts`、`--dry-run`、`--no-update`、`--no-install` 不自动启动；其他包、局部项目和其他 Composer 命令也不会自动打开菜单。
 
 已安装者，或下次使用时，只运行同一条命令：
 
@@ -37,7 +29,7 @@ composer global exec -- webman-aot guide
 
 不需要查找代理路径、区分资源架构或修改 PATH；已配置 Composer 命令目录的终端也可直接运行 `webman-aot`。菜单可选开始、导入完整包或结束；开始会复用已就绪资源，首次显示真实下载、校验和安装进度，准备成功后直接进入项目菜单。
 
-选择已完成 `composer install` 的 Webman 项目目录，须包含 `composer.json`、`composer.lock`、`start.php` 和 `app/`。构建后自动校验并显示 `dist-aot/`；失败保留本机日志和原退出码，可重试或重选。菜单本机校验不代表 Linux 部署或数据库、登录等业务验收。
+输入或拖入已完成 `composer install` 的 Webman 项目完整路径，须包含 `composer.json`、`composer.lock`、`start.php` 和 `app/`。构建后自动校验并显示 `dist-aot/`；失败保留本机日志和原退出码，可重试或重选。项目流程结束会单独说明结果和退出码，Composer 包安装已完成，后续安全审计照常执行。菜单本机校验不代表 Linux 部署或数据库、登录等业务验收。
 
 网络失败会显示所需完整包文件名与链接，可在同一流程输入/拖入完整路径，或回车检查常规 Downloads。完整包来自 [v0.3.2](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.2)，文件为 `webman-aot-builder-0.3.2-full-macos-arm64.tar.gz` 或 `webman-aot-builder-0.3.2-full-windows-x86_64.zip`；程序自动选择当前开发机，导入时验证大小、SHA-256、版本和平台。`components.zip` 不是完整安装包。
 
@@ -51,7 +43,7 @@ webman-aot setup --yes --non-interactive
 webman-aot setup --archive="/完整安装包路径" --non-interactive
 ```
 
-隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。0.3.6 只提供轻量 Composer ZIP，完整运行时仍为 0.3.2，补充发行不设为 latest，不重打旧资源。
+隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。0.3.7 只提供轻量 Composer ZIP，完整运行时仍为 0.3.2，补充发行不设为 latest，不重打旧资源。
 
 ## v0.3.2 选包与结果
 
