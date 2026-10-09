@@ -9,11 +9,11 @@
 
 ## 选择一种开始方式
 
-三种方式均先准备目标项目的 Composer 依赖和 `vendor/`，最后选择包含 `composer.json`、`composer.lock`、`start.php`、`app/` 的后端根目录；构建和本机校验成功后显示 `dist-aot/` 位置。
+只安装工具时可以暂不准备或选择项目。要构建时，先为目标项目运行 `composer install` 并准备 `vendor/`，再选择包含 `composer.json`、`composer.lock`、`start.php`、`app/` 的后端根目录；构建和本机校验成功后显示 `dist-aot/` 位置。
 
 - **方式一：Composer**：开发机有 PHP 8.1+、Composer 2.5.3+；按本页下方命令安装 `supdger/webman-aot-builder`，首次信任后自动识别系统、准备运行时，再选择项目。
-- **方式二：安装包**：从[最新 Release](https://github.com/supdger/webman-aot-builder/releases/latest)取得对应开发机 setup。Mac setup ZIP 解压后双击 `.command`；Windows 双击 setup `.cmd`；选轻量/完整包、安装并选择项目。见[Mac 安装](Install-macOS)或[Windows 安装](Install-Windows)。
-- **方式三：源码编译**：同样的开发机；锁定材料需联网；在 GitHub 仓库 Code → Download ZIP 后解压，进入含 `build.command`、`build.cmd` 的源码根目录。Mac 运行 `sh ./build.command`，Windows PowerShell 运行 `.\build.cmd`；构包校验后确认安装并选择项目。详见[源码构建指南](Build-from-source)。
+- **方式二：安装包**：从[最新 Release](https://github.com/supdger/webman-aot-builder/releases/latest)取得对应开发机 setup。按本页“方式二”解压并运行对应系统的入口，选轻量/完整包、确认安装。
+- **方式三：源码编译**：同样的开发机；锁定材料需联网；从最新正式版下载 Source code (zip) 后解压，进入含 `build.command`、`build.cmd` 的源码根目录。Mac 运行 `sh ./build.command`，Windows PowerShell 运行 `.\build.cmd`；构包校验后确认安装并选择项目。详见[源码构建指南](Build-from-source)。
 
 ## 方式一：Composer
 
@@ -57,13 +57,66 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 
 隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。核对当前入口输出与[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)的发布说明，运行时资产和校验清单使用同一发行版提供的材料；不能用旧版本包替代。
 
-## 项目失败后继续编译
+## 方式二：原生安装包
 
-项目需先准备 Composer 依赖及 `vendor/`，选择含 `composer.json`、`composer.lock`、`start.php` 和 `app/` 的后端根目录。构建失败时先处理显示的错误，之后选择 `1 继续编译`；已完成且输入与完整性校验通过的单元会复用，其余单元从头编译。选择 `2` 可重选目录，`3` 全量重建此目录，`0` 结束。下次仍可运行 `composer global exec -- webman-aot guide`。
+这种方式不需要 Composer 全局安装工具。开发机需为 macOS Apple Silicon 或 Windows x64；先按[支持平台](Compatibility)核对系统条件。setup 需要联网取得所选安装包，安装包自带私有 PHP。自己的 Webman 项目仍需预先完成 `composer install`；只安装工具时可以暂不选择项目。
 
-需要单独执行时，在项目根目录运行 `webman-aot build`，SaiAdmin 可加 `--profile=saiadmin`；`webman-aot build --fresh` 会重新编译全部单元。`--fresh` 保留旧缓存和失败目录，不释放磁盘空间。每次仍重新链接并校验产物，以本轮构建与自动校验成功、显示 `dist-aot/` 为完成依据。缓存、输入变化及磁盘影响见[源码构建指南](Build-from-source)，平台边界见[测试与验证范围](Verification)。
+### 下载并启动
 
-## 选择当前正式版安装包
+打开[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)，按开发机下载下表中的 setup。放到一个新目录，该目录只保留一个对应平台的 setup，避免通配符选中多个文件。
+
+| 开发机 | 下载文件的名称后缀 | 在哪里运行 |
+| --- | --- | --- |
+| macOS Apple Silicon | `-macos-arm64-setup.zip` | macOS 终端 |
+| Windows x64 | `-windows-x86_64-setup.cmd` | Windows PowerShell |
+
+**macOS**：终端进入刚才的下载目录，解压并启动；文件名由通配符匹配，无需手工改版本：
+
+```sh
+unzip webman-aot-builder-*-macos-arm64-setup.zip
+sh ./webman-aot-builder-*-macos-arm64-setup.command
+```
+
+**Windows**：PowerShell 进入刚才的下载目录，运行：
+
+```powershell
+$setup = Get-ChildItem -File .\webman-aot-builder-*-windows-x86_64-setup.cmd
+if (@($setup).Count -ne 1) { throw '此目录必须只有一个 Windows setup CMD，请检查下载文件。' }
+& $setup.FullName
+```
+
+### 选择资源并确认安装
+
+1. 选 **1 轻量包** 或 **2 完整包**；**0 取消**结束流程。轻量包首次构建需要联网准备组件；完整包已包含组件，取得安装包后可离线准备工具资源。项目依赖不包含在工具包内。
+2. 等待下载、大小与 SHA-256 校验及归档检查。看到“包检查成功，进入安装确认与项目下一步”后继续；失败时按显示的错误处理，不跳过校验。
+3. 核对显示的安装目录、启动命令位置和 PATH 影响，再确认安装。看到“安装成功，当前入口可以直接构建项目”表示工具安装完成，记下显示的启动命令位置。
+4. 若立即构建，选 **1 构建项目**，输入或拖入已准备好的 Webman 后端根目录（含 `composer.json`、`composer.lock`、`start.php`、`app/`）；选 **0 结束**则只保留工具安装。
+
+### 核对入口与下一步
+
+重新打开终端。先检查短命令实际指向哪里，再查询版本；路径应对应上一步安装器显示的启动命令，版本应对应所选正式包。
+
+macOS：
+
+```sh
+command -v webman-aot
+webman-aot version
+```
+
+Windows PowerShell：
+
+```powershell
+Get-Command webman-aot -CommandType Application | Select-Object -ExpandProperty Source
+webman-aot version
+```
+
+若找不到命令或指向另一套安装，先用安装器显示的启动命令完整路径查询版本，并按[常见问题](Troubleshooting)检查 PATH；不要把另一套入口的输出当作本次安装结果。
+
+以后进入自己的项目根目录运行 `webman-aot build`，SaiAdmin 项目加 `--profile=saiadmin`；按[Webman 构建](Build-Webman)或[SaiAdmin 构建](Build-SaiAdmin)继续。看到“项目构建与校验成功”及 `dist-aot/` 路径后，再按[部署到 Linux](Deploy-Linux)检查目标环境与业务。只查询版本不表示项目已构建或验收。
+
+升级或清理安装使用[升级与卸载](Upgrade-Uninstall)，查询和清理都可使用当前正式版独立入口。平台补充步骤与故障处理见[macOS 安装](Install-macOS)和[Windows 安装](Install-Windows)。
+
+### 安装包文件怎么选
 
 文件名中 `macos-arm64` / `windows-x86_64` 表示**开发机**；最终产物目标为 Linux amd64。第一次安装优先选 setup，运行后按菜单选轻量包或完整包、确认安装，再输入已完成 Composer 依赖安装的项目根目录。
 
@@ -80,9 +133,7 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 
 以上文件从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)获取，文件名中的版本以该页资产为准；使用同一发行版的校验清单。历史变更见[更新日志](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)。
 
-构建会显示阶段及编译器的实际文件计数。持续无输出时显示存活状态、已用时间和无输出时长，工作进度仍未知，不能推断卡死或预计完成时间。成功时显示 `dist-aot/` 位置；失败保留原始错误、耗时、退出码和本机日志位置，可重试、重选项目或结束。本机校验不能代替 Linux 的启动、数据库与业务验收。
-
-## macOS 首次双击被系统拦截
+### macOS 首次双击被系统拦截
 
 首次双击 `setup.command` 或 `install.command`，可能看到“未打开”或“Apple 无法验证”提示。先确认文件来自本项目 [正式发行页](https://github.com/supdger/webman-aot-builder/releases/latest)，并用同一版本的 `SHA256SUMS` 核对下载文件，然后按以下步骤操作：
 
@@ -99,6 +150,35 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 5. 终端打开后，按安装器提示继续。
 
 若找不到“仍要打开”，重新双击一次文件，再回到该设置页面；该按钮通常只在尝试打开后约一小时内显示。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。以上步骤适用于“无法验证”提示；若提示“将损坏你的电脑”或“文件已损坏”，请停止安装，重新下载并核对校验值。
+
+
+## 方式三：从源码制作安装包
+
+适合需要自行构建工具的开发者。普通使用者可选择上面的 Composer 或原生安装包方式。
+
+从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)下载 **Source code (zip)**，完整解压，进入含 `build.command`、`build.cmd` 的工具源码根目录。按[源码构建指南](Build-from-source)准备该平台所需环境及锁定材料；首次获取材料需要联网。
+
+macOS 终端：
+
+```sh
+sh ./build.command
+```
+
+Windows PowerShell：
+
+```powershell
+.\build.cmd
+```
+
+构包校验成功后，入口会询问是否安装。确认安装并选择项目后，按上方“核对入口与下一步”检查启动命令、版本和构建结果；源码编译失败时先处理显示的阶段与错误，不运行未通过校验的包。
+
+## 项目失败后继续编译
+
+项目需先准备 Composer 依赖及 `vendor/`，选择含 `composer.json`、`composer.lock`、`start.php` 和 `app/` 的后端根目录。构建失败时先处理显示的错误，之后选择 `1 继续编译`；已完成且输入与完整性校验通过的单元会复用，其余单元从头编译。选择 `2` 可重选目录，`3` 全量重建此目录，`0` 结束。Composer 安装者下次可运行 `composer global exec -- webman-aot guide`；原生安装或源码构包安装者从项目根目录运行 `webman-aot build`，具体步骤见[Webman 构建](Build-Webman)或[SaiAdmin 构建](Build-SaiAdmin)。
+
+需要单独执行时，在项目根目录运行 `webman-aot build`，SaiAdmin 可加 `--profile=saiadmin`；`webman-aot build --fresh` 会重新编译全部单元。`--fresh` 保留旧缓存和失败目录，不释放磁盘空间。每次仍重新链接并校验产物，以本轮构建与自动校验成功、显示 `dist-aot/` 为完成依据。缓存、输入变化及磁盘影响见[源码构建指南](Build-from-source)，平台边界见[测试与验证范围](Verification)。
+
+构建会显示阶段及编译器的实际文件计数。持续无输出时显示存活状态、已用时间和无输出时长，工作进度仍未知，不能推断卡死或预计完成时间。成功时显示 `dist-aot/` 位置；失败保留原始错误、耗时、退出码和本机日志位置，可重试、重选项目或结束。本机校验不能代替 Linux 的启动、数据库与业务验收。
 
 
 需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)先查询、再从已核对的 PHP 入口逐项确认旧原生项，保留 Composer 全局包。无需先安装或更新工具；入口缺失时可直接使用独立解压的源码。清理使用当前正式版的卸载入口，不能假定旧安装目录中存在可用脚本。
