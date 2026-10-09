@@ -6,47 +6,9 @@
 
 先查询，再逐项确认删除。查询不下载、不安装运行时；无需为了清理旧安装先安装新工具。不要只运行 PATH 中的 `webman-aot uninstall`：它可能指向旧原生版本或另一个 Composer 包。
 
-### 已有 Composer 入口
+### 使用当前正式版独立卸载入口
 
-先用已安装的 Composer 包查询（0.3.5 及以后的入口支持）：
-
-```sh
-composer global exec -- webman-aot uninstall --list
-```
-
-应显示版本、绝对路径、归属判断，并以“仅列出，没有更改”结束。若命令提示不支持 `uninstall`，使用下方独立源码入口；不用先更新或安装包。
-
-**Windows PowerShell：直接调用 Composer 的 PHP 代理进入逐项确认**，避开旧 PATH 命令及 `.bat` 批处理。需要系统 PHP 8.1+：
-
-```powershell
-$aotBin = composer global config bin-dir --absolute
-if ($LASTEXITCODE -ne 0) { throw '无法读取 Composer 命令目录，请检查 Composer。' }
-$aotEntry = Join-Path $aotBin 'webman-aot'
-if (-not (Test-Path -LiteralPath $aotEntry -PathType Leaf)) { throw 'Composer PHP 代理不存在，请使用下方独立源码入口。' }
-php $aotEntry uninstall --list
-```
-
-核对列表后，在同一个交互式 PowerShell 窗口运行：
-
-```powershell
-php $aotEntry uninstall
-```
-
-**macOS 终端**同样可以直接调用已有 PHP 代理（系统 PHP 8.1+）：
-
-```sh
-aot_bin="$(composer global config bin-dir --absolute)" || exit
-[ -f "$aot_bin/webman-aot" ] || { echo 'Composer PHP 代理不存在，请使用下方独立源码入口。'; exit 1; }
-php "$aot_bin/webman-aot" uninstall --list
-# 核对列表后，在同一个终端执行：
-php "$aot_bin/webman-aot" uninstall
-```
-
-`composer global exec` 可以查询；若用它卸载却显示“非交互环境不卸载”，表示本次没有删除任何项目。改用上述 PHP 代理直接调用，不要输入 `--yes` 或用管道传入 `y`。`--yes` 只用于资源准备，卸载不接受免确认全删。
-
-### 入口不存在、旧版本不支持或仅有原生安装
-
-从[工具源码](https://github.com/supdger/webman-aot-builder)的 **Code → Download ZIP** 下载并完整解压到安装根之外的临时目录。只解压，不运行安装器。系统需 PHP 8.1+，进入含 `packages/` 的源码根目录后先确认文件存在。
+从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)下载该发行版的 **Source code (zip)**，完整解压到安装根之外的临时目录。只解压，不运行安装器。系统需 PHP 8.1+，进入含 `packages/` 的源码根目录后先确认文件存在。
 
 Windows PowerShell：
 
@@ -65,7 +27,47 @@ php ./packages/composer-installer/bin/webman-aot uninstall --list
 
 核对后去掉 `--list`，从同一入口逐项确认删除；不需要 Composer 安装或 `vendor/`。自定义目录可在 `uninstall` 后追加 `--home="实际安装根" --bin-dir="实际命令目录" --state-dir="Composer状态目录"`，目录来源是当初安装或配置时选择的位置，不要猜测路径。
 
-原生安装版本的脚本布局可能不同。不要假定 `%LOCALAPPDATA%\webman-aot-builder\current\app\installer\windows\uninstall.ps1` 存在；文件不存在时 PowerShell 的 `-File` 会直接报错。旧 0.3.2 原生脚本也不支持列表和逐项确认。以上独立入口可以查询旧安装，不要求运行旧版本或先升级。
+原生安装版本的脚本布局可能不同。不要假定 `%LOCALAPPDATA%\webman-aot-builder\current\app\installer\windows\uninstall.ps1` 存在；文件不存在时 PowerShell 的 `-File` 会直接报错。以上当前正式版独立入口可以查询并清理旧安装，不要求运行旧版本或先升级。
+
+### 已有当前 Composer 入口时的另一种方式
+
+先运行版本查询，与[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)核对入口版本。只有确认是当前正式入口后才继续查询；版本不符时，直接使用上方当前正式版独立源码入口，无需先安装或升级来清理旧文件：
+
+```sh
+composer global exec -- webman-aot --version
+# 确认入口与最新正式版一致后，再查询：
+composer global exec -- webman-aot uninstall --list
+```
+
+应显示版本、绝对路径、归属判断，并以“仅列出，没有更改”结束。若命令提示不支持 `uninstall`，使用上方独立源码入口；不用先更新或安装包。入口输出同时列出 Composer 入口版本与目标运行时版本，二者含义不同，应分别按当前发行说明核对。
+
+**Windows PowerShell：直接调用 Composer 的 PHP 代理进入逐项确认**，避开旧 PATH 命令及 `.bat` 批处理。需要系统 PHP 8.1+：
+
+```powershell
+$aotBin = composer global config bin-dir --absolute
+if ($LASTEXITCODE -ne 0) { throw '无法读取 Composer 命令目录，请检查 Composer。' }
+$aotEntry = Join-Path $aotBin 'webman-aot'
+if (-not (Test-Path -LiteralPath $aotEntry -PathType Leaf)) { throw 'Composer PHP 代理不存在，请使用上方独立源码入口。' }
+php $aotEntry uninstall --list
+```
+
+核对列表后，在同一个交互式 PowerShell 窗口运行：
+
+```powershell
+php $aotEntry uninstall
+```
+
+**macOS 终端**同样可以直接调用已有 PHP 代理（系统 PHP 8.1+）：
+
+```sh
+aot_bin="$(composer global config bin-dir --absolute)" || exit
+[ -f "$aot_bin/webman-aot" ] || { echo 'Composer PHP 代理不存在，请使用上方独立源码入口。'; exit 1; }
+php "$aot_bin/webman-aot" uninstall --list
+# 核对列表后，在同一个终端执行：
+php "$aot_bin/webman-aot" uninstall
+```
+
+`composer global exec` 可以查询；若用它卸载却显示“非交互环境不卸载”，表示本次没有删除任何项目。改用上述 PHP 代理直接调用，不要输入 `--yes` 或用管道传入 `y`。`--yes` 只用于资源准备，卸载不接受免确认全删。
 
 ### 确认与复查
 
@@ -90,4 +92,4 @@ composer global exec -- webman-aot --version
 
 **原生安装**，从[最新 Release](https://github.com/supdger/webman-aot-builder/releases/latest) 取得同平台工具包，在原安装根执行替换升级；操作见[macOS 指南](Install-macOS)或[Windows 指南](Install-Windows)，自定义安装沿用原安装根和 bin 目录。完成后重新打开终端运行 `webman-aot version` 核对版本。
 
-已有可信签名更新清单及密钥时，也可按[命令参考](Commands)执行 `self-update`；项目没有默认线上更新清单，不能直接运行裸命令期待自动升级。回滚仅激活已保留的前一代次。工具升级不会自动重建项目产物，按需要重新构建并验收。
+已有可信签名更新清单及密钥时，也可按[命令参考](Commands)执行 `self-update`；项目没有默认线上更新清单，不能直接运行裸命令期待自动升级。工具升级不会自动重建项目产物，按需要重新构建并验收。

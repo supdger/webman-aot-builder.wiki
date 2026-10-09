@@ -6,7 +6,7 @@
 
 ## 下载与启动
 
-从[下载与发布记录](https://github.com/supdger/webman-aot-builder/releases)的资产列表找名称以 `-macos-arm64-setup.zip` 结尾的 setup。不要下载 Windows 包或 components 包代替入口。将它放到一个单独的下载目录；该目录只保留这一个 setup ZIP，避免匹配多个包。
+从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)的资产列表找名称以 `-macos-arm64-setup.zip` 结尾的 setup。不要下载 Windows 包或 components 包代替入口。将它放到一个单独的下载目录；该目录只保留这一个 setup ZIP，避免匹配多个包。
 
 在 **macOS Apple Silicon 的终端**进入该目录，先解压，再运行解出的入口。下面用通配符匹配实际下载的名称，不需要手动改版本号：
 

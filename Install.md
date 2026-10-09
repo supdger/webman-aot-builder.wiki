@@ -17,7 +17,7 @@
 
 ## 方式一：Composer
 
-包名为 `supdger/webman-aot-builder`，入口 0.4.3 使用锁定的 0.4.3 完整运行时。开发机需系统 PHP 8.1+、Composer 2.5.3+，以及 macOS curl/tar 或 Windows curl.exe/PowerShell 5.1。PHP 8.4/Composer 2.9.5/macOS 已验证；配套原生运行时的 Windows CI 安装与续编已通过，详见[验证记录](Verification)。PHP 8.1 和 Windows 真机续编仍未验收。
+包名为 `supdger/webman-aot-builder`。请使用当前正式入口；入口按自身校验清单准备对应的完整运行时。开发机需系统 PHP 8.1+、Composer 2.5.3+，以及 macOS curl/tar 或 Windows curl.exe/PowerShell 5.1。PHP 8.4/Composer 2.9.5/macOS 已验证；配套原生运行时的 Windows CI 安装与续编已通过，详见[验证记录](Verification)。PHP 8.1 和 Windows 真机续编仍未验收。
 
 在 macOS 终端或 Windows PowerShell 运行同一条安装命令：
 
@@ -39,11 +39,11 @@ composer global exec -- webman-aot guide
 
 下载中断、超时或按 Ctrl+C 取消后，未完成内容保存在私有状态目录的 `cache/*.part`。再次运行上面的命令并选择开始，会显示已有字节数并继续下载；单次流程最多自动重试 2 次，每次也从已有位置继续。下载没有固定总时长截止，连接超过 20 秒或连续 120 秒几乎没有数据才超时。完整包通过大小和 SHA-256 校验后才解包，损坏内容会清除；服务器拒绝续传时会明确提示并从头下载。下载失败后仍可选择导入本地完整包。
 
-断点续传从 [Composer 入口 0.4.2](https://github.com/supdger/webman-aot-builder/releases/tag/v0.4.2) 开始提供。已有 Composer 用户运行 `composer global update supdger/webman-aot-builder` 更新入口，再运行上面的引导命令；如果原约束精确固定旧版本，先调整约束。旧入口已经删除的部分下载无法恢复。
+已有 Composer 安装先按[升级与卸载](Upgrade-Uninstall)更新到当前正式入口，再运行引导。部分下载只有仍保留在缓存且与当前入口所需资源相符时才能复用；已经删除的内容无法恢复。
 
 输入或拖入已完成 `composer install` 的 Webman 项目完整路径，须包含 `composer.json`、`composer.lock`、`start.php` 和 `app/`。构建后自动校验并显示 `dist-aot/`；失败保留本机日志和原退出码，可重试或重选。项目流程结束会单独说明结果和退出码，Composer 包安装已完成，后续安全审计照常执行。菜单本机校验不代表 Linux 部署或数据库、登录等业务验收。
 
-网络失败会显示所需完整包文件名与链接，可在同一流程输入/拖入完整路径，或回车检查常规 Downloads。入口 0.4.3 的完整包来自 [v0.4.3](https://github.com/supdger/webman-aot-builder/releases/tag/v0.4.3)，文件为 `webman-aot-builder-0.4.3-full-macos-arm64.tar.gz` 或 `webman-aot-builder-0.4.3-full-windows-x86_64.zip`；程序自动选择当前开发机，导入时验证大小、SHA-256、版本和平台。`components.zip` 不是完整安装包。
+网络失败会显示当前入口所需的完整包文件名与下载链接，可在同一流程输入/拖入完整路径，或回车检查常规 Downloads。按入口提示从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)取得匹配的完整包；程序自动选择当前开发机，导入时验证大小、SHA-256、版本和平台。不要复用旧教程的文件名或旧安装包；`components.zip` 不是完整安装包。
 
 私有目录为 macOS `~/Library/Application Support/webman-aot-composer` 或 Windows `%LOCALAPPDATA%/webman-aot-composer`，不会覆盖旧安装或修改 PATH；已有无本入口所有权的目录拒绝接管。非终端无参不交互、不下载、不写状态。显式 guide 只在打开真实连接的控制台后恢复交互；`--non-interactive`、`COMPOSER_NO_INTERACTION=1`、`CI=1` 禁止恢复。
 
@@ -55,21 +55,15 @@ webman-aot setup --yes --non-interactive
 webman-aot setup --archive="/完整安装包路径" --non-interactive
 ```
 
-隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。旧入口 0.4.2 绑定 0.4.1 运行时，升级到 0.4.2 时不要求重装已准备好的 0.4.1 运行时。入口 0.4.3 则绑定 0.4.3；运行时正式资产和校验清单以 [v0.4.3 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.4.3) 为准，不能用旧版本包替代。旧 Composer 0.3.7 仍绑定旧 0.3.2 运行时。
+隔离目录使用 `--state-dir="目录"`，guide/setup 的选项可放在命令后；doctor/build 的全局选项须前置。版本查询不联网，只说明入口与目标运行时，不代表资源已就绪。核对当前入口输出与[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)的发布说明，运行时资产和校验清单使用同一发行版提供的材料；不能用旧版本包替代。
 
-## 0.4.0：项目失败后继续编译
-
-本节随正式 [v0.4.0](https://github.com/supdger/webman-aot-builder/releases/tag/v0.4.0) 发布生效。0.4.0 Composer 入口使用对应的 0.4.0 完整运行时；旧 Composer 0.3.7 仍绑定 0.3.2，旧原生安装不会自动获得续编功能。已有用户升级可明确指定：
-
-```sh
-composer global require supdger/webman-aot-builder:^0.4.0
-```
+## 项目失败后继续编译
 
 项目需先准备 Composer 依赖及 `vendor/`，选择含 `composer.json`、`composer.lock`、`start.php` 和 `app/` 的后端根目录。构建失败时先处理显示的错误，之后选择 `1 继续编译`；已完成且输入与完整性校验通过的单元会复用，其余单元从头编译。选择 `2` 可重选目录，`3` 全量重建此目录，`0` 结束。下次仍可运行 `composer global exec -- webman-aot guide`。
 
 需要单独执行时，在项目根目录运行 `webman-aot build`，SaiAdmin 可加 `--profile=saiadmin`；`webman-aot build --fresh` 会重新编译全部单元。`--fresh` 保留旧缓存和失败目录，不释放磁盘空间。每次仍重新链接并校验产物，以本轮构建与自动校验成功、显示 `dist-aot/` 为完成依据。缓存、输入变化及磁盘影响见[源码构建指南](Build-from-source)，平台边界见[测试与验证范围](Verification)。
 
-## v0.3.2 选包与结果
+## 选择当前正式版安装包
 
 文件名中 `macos-arm64` / `windows-x86_64` 表示**开发机**；最终产物目标为 Linux amd64。第一次安装优先选 setup，运行后按菜单选轻量包或完整包、确认安装，再输入已完成 Composer 依赖安装的项目根目录。
 
@@ -81,10 +75,10 @@ composer global require supdger/webman-aot-builder:^0.4.0
 | 含 `full` 的平台安装包 | 完整包，内置编译组件；项目 Composer 依赖与构建文件须预先准备，不等于业务完全离线。 |
 | `components.zip` | 工具自动获取的编译组件，不能独立安装工具。 |
 | `derived-linux-x86_64-sdk.tar.xz` | 本项目重建的 Linux 目标 SDK，供维护者源码重建；普通用户不用单独下载。 |
-| `SHA256SUMS` | 九项下载资产的校验清单；setup 自动校验所选安装包。 |
+| `SHA256SUMS` | 当前发行版下载资产的校验清单；setup 自动校验所选安装包。 |
 | GitHub `Source code` | 工具源码，直接安装请选择 setup 或安装包。 |
 
-资产与公开状态以 [v0.3.2 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.3.2) 为准。
+以上文件从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)获取，文件名中的版本以该页资产为准；使用同一发行版的校验清单。历史变更见[更新日志](https://github.com/supdger/webman-aot-builder/blob/main/CHANGELOG.md)。
 
 构建会显示阶段及编译器的实际文件计数。持续无输出时显示存活状态、已用时间和无输出时长，工作进度仍未知，不能推断卡死或预计完成时间。成功时显示 `dist-aot/` 位置；失败保留原始错误、耗时、退出码和本机日志位置，可重试、重选项目或结束。本机校验不能代替 Linux 的启动、数据库与业务验收。
 
@@ -107,4 +101,4 @@ composer global require supdger/webman-aot-builder:^0.4.0
 若找不到“仍要打开”，重新双击一次文件，再回到该设置页面；该按钮通常只在尝试打开后约一小时内显示。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。以上步骤适用于“无法验证”提示；若提示“将损坏你的电脑”或“文件已损坏”，请停止安装，重新下载并核对校验值。
 
 
-需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)先查询、再从已核对的 PHP 入口逐项确认旧原生项，保留 Composer 全局包。无需先安装或更新工具；入口缺失时可直接使用独立解压的源码。原生 0.3.2 完整包不支持逐项卸载，不能假定安装目录中存在新版卸载脚本。
+需要先清理多个历史版本再使用 Composer 时，按[升级与卸载](Upgrade-Uninstall)先查询、再从已核对的 PHP 入口逐项确认旧原生项，保留 Composer 全局包。无需先安装或更新工具；入口缺失时可直接使用独立解压的源码。清理使用当前正式版的卸载入口，不能假定旧安装目录中存在可用脚本。
