@@ -4,43 +4,76 @@
 
 ## 查询与删除已安装版本
 
-先找到管理入口，运行列表命令核对版本与绝对路径，再逐项确认删除。
+先查询，再逐项确认删除。查询不下载、不安装运行时；无需为了清理旧安装先安装新工具。不要只运行 PATH 中的 `webman-aot uninstall`：它可能指向旧原生版本或另一个 Composer 包。
 
-**已有 Composer 入口（0.3.5 及以后）**，任意目录可直接运行：
+### 已有 Composer 入口
+
+先用已安装的 Composer 包查询（0.3.5 及以后的入口支持）：
 
 ```sh
 composer global exec -- webman-aot uninstall --list
 ```
 
-核对后运行 `composer global exec -- webman-aot uninstall`。这里使用已安装的 Composer 包，不安装或准备运行时。
+应显示版本、绝对路径、归属判断，并以“仅列出，没有更改”结束。若命令提示不支持 `uninstall`，使用下方独立源码入口；不用先更新或安装包。
 
-**已有原生 0.4.0 及以后安装**，脚本在安装目录内。默认位置的查询命令：
-
-```sh
-# macOS 终端
-aot_uninstaller="$HOME/Library/Application Support/webman-aot-builder/current/app/installer/macos/uninstall.sh"
-sh "$aot_uninstaller" --list
-```
+**Windows PowerShell：直接调用 Composer 的 PHP 代理进入逐项确认**，避开旧 PATH 命令及 `.bat` 批处理。需要系统 PHP 8.1+：
 
 ```powershell
-# Windows PowerShell
-$aotUninstaller = Join-Path $env:LOCALAPPDATA 'webman-aot-builder\current\app\installer\windows\uninstall.ps1'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $aotUninstaller -List
+$aotBin = composer global config bin-dir --absolute
+if ($LASTEXITCODE -ne 0) { throw '无法读取 Composer 命令目录，请检查 Composer。' }
+$aotEntry = Join-Path $aotBin 'webman-aot'
+if (-not (Test-Path -LiteralPath $aotEntry -PathType Leaf)) { throw 'Composer PHP 代理不存在，请使用下方独立源码入口。' }
+php $aotEntry uninstall --list
 ```
 
-核对后运行同一命令，去掉 `--list` 或 `-List`。自定义位置须更改脚本路径，并在 macOS 追加 `--home="实际安装根" --bin-dir="实际命令目录"`，Windows 追加 `-InstallRoot "实际安装根" -BinDir "实际命令目录"`。
+核对列表后，在同一个交互式 PowerShell 窗口运行：
 
-**上述入口不存在或旧版本不支持时**，从[最新 Release](https://github.com/supdger/webman-aot-builder/releases/latest) 下载 **Source code (zip)**（0.4.0 或以后），完整解压到安装根之外的临时目录。只解压，不执行安装。系统需 PHP 8.1+；进入含 `packages/` 的源码根目录后查询（macOS 和 Windows PowerShell 均可运行）：
+```powershell
+php $aotEntry uninstall
+```
+
+**macOS 终端**同样可以直接调用已有 PHP 代理（系统 PHP 8.1+）：
 
 ```sh
+aot_bin="$(composer global config bin-dir --absolute)" || exit
+[ -f "$aot_bin/webman-aot" ] || { echo 'Composer PHP 代理不存在，请使用下方独立源码入口。'; exit 1; }
+php "$aot_bin/webman-aot" uninstall --list
+# 核对列表后，在同一个终端执行：
+php "$aot_bin/webman-aot" uninstall
+```
+
+`composer global exec` 可以查询；若用它卸载却显示“非交互环境不卸载”，表示本次没有删除任何项目。改用上述 PHP 代理直接调用，不要输入 `--yes` 或用管道传入 `y`。`--yes` 只用于资源准备，卸载不接受免确认全删。
+
+### 入口不存在、旧版本不支持或仅有原生安装
+
+从[工具源码](https://github.com/supdger/webman-aot-builder)的 **Code → Download ZIP** 下载并完整解压到安装根之外的临时目录。只解压，不运行安装器。系统需 PHP 8.1+，进入含 `packages/` 的源码根目录后先确认文件存在。
+
+Windows PowerShell：
+
+```powershell
+$aotEntry = Join-Path (Get-Location) 'packages\composer-installer\bin\webman-aot'
+if (-not (Test-Path -LiteralPath $aotEntry -PathType Leaf)) { throw '当前目录不是包含卸载入口的工具源码根目录，请检查解压位置。' }
+php $aotEntry uninstall --list
+```
+
+macOS 终端：
+
+```sh
+[ -f ./packages/composer-installer/bin/webman-aot ] || { echo '请进入包含卸载入口的工具源码根目录。'; exit 1; }
 php ./packages/composer-installer/bin/webman-aot uninstall --list
 ```
 
-核对后去掉 `--list` 即可逐项确认删除，不需要 Composer 安装或 `vendor/`。自定义目录可在 `uninstall` 后追加 `--home="实际安装根" --bin-dir="实际命令目录" --state-dir="Composer状态目录"`。原生脚本使用已有且摘要受信的私有 PHP；若私有 PHP 不受信或损坏，使用此系统 PHP 入口。
+核对后去掉 `--list`，从同一入口逐项确认删除；不需要 Composer 安装或 `vendor/`。自定义目录可在 `uninstall` 后追加 `--home="实际安装根" --bin-dir="实际命令目录" --state-dir="Composer状态目录"`，目录来源是当初安装或配置时选择的位置，不要猜测路径。
 
-列表显示安装方式、文件中的版本、绝对路径和归属判断，以“仅列出，没有更改”结束；只搜索标准位置和明确指定的目录，不扫描整块磁盘。确认删除时输入 `y`，回车或 `n` 保留，`q` 结束；非交互环境保留所有项目。需继续使用 Composer 时，对“Composer 全局包”输入 `n`。
+原生安装版本的脚本布局可能不同。不要假定 `%LOCALAPPDATA%\webman-aot-builder\current\app\installer\windows\uninstall.ps1` 存在；文件不存在时 PowerShell 的 `-File` 会直接报错。旧 0.3.2 原生脚本也不支持列表和逐项确认。以上独立入口可以查询旧安装，不要求运行旧版本或先升级。
 
-结束会显示删除/失败计数及剩余路径，失败返回非零；再次查询确认结果。若入口本身已删除，用独立解压的源码入口复查。无法确认归属的文件保留；项目源码、`dist-aot/`、共享工具链、日志和 PATH 保留。旧 0.3.2 原生脚本不支持列表和逐项确认，查询旧安装也使用上面的独立入口。
+### 确认与复查
+
+列表只搜索标准位置、PATH 中的命令目录和明确指定的目录，不扫描整块磁盘。确认删除时输入 `y`，回车或 `n` 保留，`q` 结束。需继续使用 Composer 时，对“Composer 全局包”输入 `n`；卸载全局包只处理本工具包，其他全局工具保留。
+
+非交互环境、重定向或 `--non-interactive` 只列出并保留所有项目，退出码 0 不代表已卸载。取消请在确认提示输入 `q`；Ctrl+C 是中断进程，不能作为卸载完成的依据。
+
+结束会显示删除/失败计数及剩余路径，失败返回非零。再次运行 `--list` 确认结果；若 Composer 入口本身已删除，用独立解压的源码入口复查。无法确认归属的文件保留；项目源码、`dist-aot/`、共享工具链、日志和 PATH 保留，旧备份命令不会恢复。
 
 ## 升级
 
