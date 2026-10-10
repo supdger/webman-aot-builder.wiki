@@ -29,13 +29,25 @@ composer global require "supdger/webman-aot-builder:*"
 
 若选择 `n` 或 `d`，仅安装普通入口，之后可以用下方命令主动启动。非交互、CI、`--no-plugins`、`--no-scripts`、`--dry-run`、`--no-update`、`--no-install` 不自动启动；其他包、局部项目和其他 Composer 命令也不会自动打开菜单。
 
-已安装者，或下次使用时，只运行同一条命令：
+已安装者，或下次使用时，直接启动 PHP 代理：
+
+macOS 终端：
 
 ```sh
-composer global exec -- webman-aot guide
+php "$(composer global config bin-dir --absolute)/webman-aot" guide
 ```
 
-不需要查找代理路径、区分资源架构或修改 PATH；已配置 Composer 命令目录的终端也可直接运行 `webman-aot`。菜单可选开始、导入完整包或结束；开始会复用已就绪资源，首次显示真实下载、校验和安装进度，准备成功后直接进入项目菜单。
+Windows PowerShell：
+
+```powershell
+$aotBin = (composer global config bin-dir --absolute).Trim()
+if ($LASTEXITCODE -ne 0) { throw '无法读取 Composer 命令目录。' }
+php (Join-Path $aotBin 'webman-aot') guide
+```
+
+命令自动取得代理路径，无需区分资源架构或修改 PATH；已配置 Composer 命令目录的终端也可直接运行 `webman-aot`。菜单可选开始、导入完整包或结束；开始会复用已就绪资源，首次显示真实下载、校验和安装进度，准备成功后直接进入项目菜单。
+
+直接 PHP 入口不受 `composer global exec` 默认 300 秒子进程超时限制，适合下载完整包及长时间交互；无需修改 Composer 全局超时。
 
 下载中断、超时或按 Ctrl+C 取消后，未完成内容保存在私有状态目录的 `cache/*.part`。再次运行上面的命令并选择开始，会显示已有字节数并继续下载；单次流程最多自动重试 2 次，每次也从已有位置继续。下载没有固定总时长截止，连接超过 20 秒或连续 120 秒几乎没有数据才超时。完整包通过大小和 SHA-256 校验后才解包，损坏内容会清除；服务器拒绝续传时会明确提示并从头下载。下载失败后仍可选择导入本地完整包。
 

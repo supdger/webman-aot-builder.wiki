@@ -90,9 +90,21 @@ composer global exec -- webman-aot --version
 
 继续使用时运行：
 
+macOS 终端：
+
 ```sh
-composer global exec -- webman-aot guide
+php "$(composer global config bin-dir --absolute)/webman-aot" guide
 ```
+
+Windows PowerShell：
+
+```powershell
+$aotBin = (composer global config bin-dir --absolute).Trim()
+if ($LASTEXITCODE -ne 0) { throw '无法读取 Composer 命令目录。' }
+php (Join-Path $aotBin 'webman-aot') guide
+```
+
+直接 PHP 入口不受 `composer global exec` 默认 300 秒子进程超时限制，适合下载完整包及长时间交互；无需修改 Composer 全局超时。
 
 在菜单选择“1 开始”，入口会复用与目标版本匹配的资源；目标版本变化时，按当前入口的校验清单下载、校验并准备完整包，然后进入项目菜单。工具升级不自动重建已有项目产物，按需要重新构建并验收。
 
