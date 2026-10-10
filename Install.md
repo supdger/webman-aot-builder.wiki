@@ -22,7 +22,7 @@
 在 macOS 终端或 Windows PowerShell 运行同一条安装命令：
 
 ```sh
-composer global require supdger/webman-aot-builder
+composer global require "supdger/webman-aot-builder:*"
 ```
 
 首次 Composer 询问是否信任 `supdger/webman-aot-builder` 插件时输入 `y`。这是 Composer 自己的信任确认；包安装与自动加载完成后，程序自动识别系统并打开资源菜单，随后进入已有项目流程。重复运行这条普通安装命令也会打开菜单，已保存信任后不重复询问。
@@ -39,7 +39,7 @@ composer global exec -- webman-aot guide
 
 下载中断、超时或按 Ctrl+C 取消后，未完成内容保存在私有状态目录的 `cache/*.part`。再次运行上面的命令并选择开始，会显示已有字节数并继续下载；单次流程最多自动重试 2 次，每次也从已有位置继续。下载没有固定总时长截止，连接超过 20 秒或连续 120 秒几乎没有数据才超时。完整包通过大小和 SHA-256 校验后才解包，损坏内容会清除；服务器拒绝续传时会明确提示并从头下载。下载失败后仍可选择导入本地完整包。
 
-已有 Composer 安装先按[升级与卸载](Upgrade-Uninstall)更新到当前正式入口，再运行引导。部分下载只有仍保留在缓存且与当前入口所需资源相符时才能复用；已经删除的内容无法恢复。
+需要升级 Composer 入口或恢复缺失入口时，使用[升级与卸载](Upgrade-Uninstall)中的固定升级命令，成功后再运行引导。日常继续构建可直接运行上面的引导命令。部分下载只有仍保留在缓存且与当前入口所需资源相符时才能复用；已经删除的内容无法恢复。
 
 输入或拖入已完成 `composer install` 的 Webman 项目完整路径，须包含 `composer.json`、`composer.lock`、`start.php` 和 `app/`。构建后自动校验并显示 `dist-aot/`；失败保留本机日志和原退出码，可重试或重选。项目流程结束会单独说明结果和退出码，Composer 包安装已完成，后续安全审计照常执行。菜单本机校验不代表 Linux 部署或数据库、登录等业务验收。
 
