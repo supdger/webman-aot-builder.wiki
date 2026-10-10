@@ -4,6 +4,16 @@
 
 当前处于开发阶段。实际安装包的安装、构建与续编已完成下方验证，Linux 数据库和业务流程尚未完整验收。固定提交、包摘要和运行记录用于追溯；自己的项目仍须执行接口回归。
 
+## 0.4.4 源码构建与交互修复验证
+
+在 macOS Apple Silicon 隔离目录，保留实际项目的生产 Composer 锁和原项目源码，使用 0.4.4 修复所对应的编译器链完成 2,036 个前端转换及参数信息生成、1,890 个 Linux 目标 C++ 单元、静态链接和产物完整性校验。构建全过程 615.792 秒，编译器过程 593.1 秒；耗时只代表本次输入和机器。
+
+最终 `server` 为 202,168,632 字节的 Linux x86_64 ELF，SHA-256 为 `d03bd693e9e5f0759f08a19c61057f47b02d76e4b5b648db17983586929e9e28`，没有 PT_INTERP、PT_DYNAMIC 或 NEEDED 依赖。隔离产物校验覆盖 40 个文件、82 个直接编译文件及 11 个 shadow 文件；原项目 `composer.json`、`composer.lock`、`vendor/composer/installed.json` 摘要保持不变。该结果是源码候选及隔离产物验证，不能替代公开安装包的干净安装或目标应用验收。
+
+Composer 父入口超时修复在实际 macOS PTY 上通过父 1 秒、菜单等待 2 秒正反例；其他命令及禁用插件仍保持原限制。正常等待、半行、EOF、终端读取故障和父入口结束的专项回归通过。编译转换的关键动态值、可选声明、函数查找、原生合同、作用域与所有权边界经过普通 PHP 与独立宿主 C++ 进程对照；这些宿主进程不是 Linux ZTS 跨请求运行。
+
+Linux 原生应用、数据库和业务请求尚未验证，0.4.4 用户 Windows 真机流程也未验。仍有已知旧的嵌套 finally return 控制流缺口：inner finally 中 return 时，外层 finally 在部分转换结果中未执行；本轮合法 Goto/finally 修复不等于通用 Return 控制流修复。不宣称所有项目或全部 PHP 写法兼容。公开包状态见 [0.4.4 Release](https://github.com/supdger/webman-aot-builder/releases/tag/v0.4.4)。
+
 ## 实际完整包续编验证
 
 2026-10-01，作者 Agent 在 macOS Apple Silicon 隔离目录安装实际原生完整包，然后通过安装后的启动器运行中立 Webman 109 单元项目。固定原生构包修订为 `f3609c91bdcbb4b51b7edd88aa16ffa51c6ae8ba`；安装后没有覆盖为源码副本。

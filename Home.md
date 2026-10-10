@@ -9,6 +9,8 @@
 | 安装工具与构建项目 | macOS Apple Silicon、Windows x64 |
 | 部署生成的 `dist-aot/` | Linux amd64（x86_64） |
 
+0.4.4 的改动和验证边界见[测试与验证范围](Verification)，升级已有入口见[升级与卸载](Upgrade-Uninstall)。
+
 公开包在[下载与发布记录](https://github.com/supdger/webman-aot-builder/releases)查找。先查看[支持平台与兼容性](Compatibility)，再按开发机选择[macOS 安装](Install-macOS)或[Windows 安装](Install-Windows)。
 
 安装后按[构建 Webman](Build-Webman)或[构建 SaiAdmin](Build-SaiAdmin)生成产物，再[部署到 Linux](Deploy-Linux)。本机构建校验和目标机业务验收的边界见[测试与验证范围](Verification)。
