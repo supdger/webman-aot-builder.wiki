@@ -155,12 +155,12 @@ webman-aot version
 
 1. 在提示窗口点 **“完成”**，保留文件，不要点“移到废纸篓”。
 
-   ![首次打开 install.command 时，点“完成”保留文件](https://raw.githubusercontent.com/supdger/webman-aot-builder/main/docs/images/macos-install-unverified.png)
+   ![首次打开 install.command 时，点“完成”保留文件](https://raw.githubusercontent.com/wiki/supdger/webman-aot-builder/assets/macos-install-unverified.png)
 
 2. 打开苹果菜单 → **系统设置 → 隐私与安全性**，向下滚动到 **“安全性”**。
 3. 找到“已阻止 `install.command`（或 `setup.command`）”的提示，确认文件名后点 **“仍要打开”**。
 
-   ![在“隐私与安全性”的“安全性”中，为 install.command 点“仍要打开”](https://raw.githubusercontent.com/supdger/webman-aot-builder/main/docs/images/macos-install-open-anyway.png)
+   ![在“隐私与安全性”的“安全性”中，为 install.command 点“仍要打开”](https://raw.githubusercontent.com/wiki/supdger/webman-aot-builder/assets/macos-install-open-anyway.png)
 
 4. 按系统提示再次确认“打开”或“仍要打开”，并完成登录密码或 Touch ID 验证。若终端未自动出现，回到解压目录，再双击同一个 `.command`。
 5. 终端打开后，按安装器提示继续。
