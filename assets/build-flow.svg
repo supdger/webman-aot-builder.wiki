@@ -8,7 +8,7 @@
   <text x="48" y="142" fill="#94a3b8" font-family="Arial, sans-serif" font-size="14">同一套 PHP 代码</text>
   <path d="M291 108h52m-11-11 11 11-11 11" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="354" y="28" width="252" height="160" rx="14" fill="#164e63" stroke="#22d3ee"/>
-  <text x="378" y="64" fill="#ecfeff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">webman-aot-builder build</text>
+  <text x="378" y="64" fill="#ecfeff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">webman-aot build</text>
   <text x="378" y="110" fill="#cffafe" font-family="Arial, sans-serif" font-size="16">Mac ARM64 / Windows x64</text>
   <text x="378" y="145" fill="#a5f3fc" font-family="Arial, sans-serif" font-size="14">先安装，再在项目中编译</text>
   <path d="M617 108h52m-11-11 11 11-11 11" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
