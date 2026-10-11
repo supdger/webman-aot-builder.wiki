@@ -90,7 +90,7 @@ webman-aot setup --archive="/完整安装包路径" --non-interactive
 
 ```sh
 unzip webman-aot-builder-*-macos-arm64-setup.zip
-sh ./webman-aot-builder-*-macos-arm64-setup.command
+bash ./webman-aot-builder-*-macos-arm64-setup.command
 ```
 
 **Windows**：PowerShell 进入刚才的下载目录，运行：

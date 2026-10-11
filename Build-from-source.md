@@ -16,6 +16,8 @@ git rev-parse HEAD
 
 `Receiving objects ... done` 和 `Resolving deltas ... done` 表示 Git 已下载源码；`git rev-parse HEAD` 输出是问题复现所需的源码身份。命令失败或出现 `fatal:` 时先处理错误。入口在含 `build.command` 和 `build.cmd` 的源码根目录。
 
+也可从[最新正式版](https://github.com/supdger/webman-aot-builder/releases/latest)下载 **Source code (zip)** 或 **Source code (tar.gz)**，完整解压后使用相同构包入口。源码发行包保留构包依赖，不包含 CI、OpenSpec、开发测试、测试夹具和文档图片；需要运行仓库开发回归时，使用上面的 Git 克隆。
+
 ## macOS Apple Silicon（macOS 终端）
 
 在源码根目录执行一次：

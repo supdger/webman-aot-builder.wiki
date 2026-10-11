@@ -12,7 +12,7 @@
 
 ```sh
 unzip webman-aot-builder-*-macos-arm64-setup.zip
-sh ./webman-aot-builder-*-macos-arm64-setup.command
+bash ./webman-aot-builder-*-macos-arm64-setup.command
 ```
 
 已有工具源码时，使用[源码制作安装包入口](Build-from-source)。
