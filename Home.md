@@ -9,7 +9,7 @@
 | 安装工具与构建项目 | macOS Apple Silicon、Windows x64 |
 | 部署生成的 `dist-aot/` | Linux amd64（x86_64） |
 
-0.4.6 清理修复及 0.4.5 的验证边界见[测试与验证范围](Verification)，升级已有入口见[升级与卸载](Upgrade-Uninstall)。
+当前版本为 0.5.x（TypePHP 0.9.5、单文件失败自动降级解释执行）；验证边界见[测试与验证范围](Verification)，升级已有入口见[升级与卸载](Upgrade-Uninstall)。
 
 公开包在[下载与发布记录](https://github.com/supdger/webman-aot-builder/releases)查找。先查看[支持平台与兼容性](Compatibility)，再按开发机选择[macOS 安装](Install-macOS)或[Windows 安装](Install-Windows)。
 
